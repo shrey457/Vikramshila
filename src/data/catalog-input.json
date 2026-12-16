@@ -20,13 +20,13 @@
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMadyoou3Fl2jR0pG3X1Wi6xA&si=GZlXn4dbE6JBfcWG",
                 "notesUrl": "https://drive.google.com/file/d/1aqp5ZVl8ZrH2gYcVslsfH76g7juDT6OD/view"
               },
-               {
+              {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMac_AeDfj1l85vp_93Dk_Agt&si=Gd_hkMttXQ8UimWL",
                 "notesUrl": "https://drive.google.com/file/d/1aqp5ZVl8ZrH2gYcVslsfH76g7juDT6OD/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMadzVrsTcZqRkeZ6SOko8pMd&si=1O6MyaM65B6U5gJr",
-                "notesUrl":"https://drive.google.com/file/d/1aqp5ZVl8ZrH2gYcVslsfH76g7juDT6OD/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/1aqp5ZVl8ZrH2gYcVslsfH76g7juDT6OD/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMadXu_0_nqUQAANlsPNxCM42&si=JgJduXDCSxU7nmpU",
@@ -52,12 +52,9 @@
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMacVaetkKqlCBstwK7TdjOa9&si=jziQ3_-jOh11yjKc",
                 "notesUrl": "https://drive.google.com/file/d/1cTIpFX6OErW7tJdMw76TOCEWaiTZlNQO/view?usp=drive_link"
               }
-
-
             ]
           },
-
-        {
+          {
             "id": "thermodynamics",
             "title": "Thermodynamics",
             "playlists": [
@@ -75,95 +72,88 @@
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMadCqEDGWpPY-ScpPMZpVHqK&si=INh7ThIueyldkEgm",
-                "notesUrl":"https://drive.google.com/file/d/1JfwXyA6ANor-j2FvZWfdLyz5N_rEDLdO/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/1JfwXyA6ANor-j2FvZWfdLyz5N_rEDLdO/view?usp=drive_link"
               }
             ]
           },
-
           {
             "id": "waves",
             "title": "Waves, Oscillations & Fluids",
             "playlists": [
-
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMaclEO9yS-dyifDyAxIOqmTa&si=RZ8PIFsmUu-8_JUF",
-                "notesUrl":"https://drive.google.com/file/d/1_gf4MF3wP31sNpSvgyaXGJXPmf9iNlIO/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/1_gf4MF3wP31sNpSvgyaXGJXPmf9iNlIO/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMafu-f7-CE7JXlzyi-l3FEfk&si=VKVpPqRcTWFJbMvy",
-                "notesUrl":"https://drive.google.com/file/d/1dMEFAoXjS1gWAGETSOUMTizDas9rYXTM/view?usp=sharing"
+                "notesUrl": "https://drive.google.com/file/d/1dMEFAoXjS1gWAGETSOUMTizDas9rYXTM/view?usp=sharing"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMac9yFGuvQIRmEDIdGaf-wRk&si=ihWIpTiBbOPQ2Hcl",
-                "notesUrl":"https://www.scribd.com/document/749229679/Sound-Waves-Notes-ABJ-Sir"
+                "notesUrl": "https://www.scribd.com/document/749229679/Sound-Waves-Notes-ABJ-Sir"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMac8lrmOeJ3yuiqPPNXxnh6Q&si=GOkubaLwQztbO1rv",
-                "notesUrl":"https://drive.google.com/file/d/1kRNLdHaMAa651wQ5lXQ69tcukaWQ9udn/view"
+                "notesUrl": "https://drive.google.com/file/d/1kRNLdHaMAa651wQ5lXQ69tcukaWQ9udn/view"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMacuWACFhY1HSZAfZlwml0X4&si=LlDWcz7nrdRT4AFS",
-                "notesUrl":"https://drive.google.com/file/d/15mdejWV3TPOEwvVTX71r6p6DtdTO5SYm/view"
+                "notesUrl": "https://drive.google.com/file/d/15mdejWV3TPOEwvVTX71r6p6DtdTO5SYm/view"
               },
               {
                 "id": "https://youtube.com/playlist?list=PLOo5vojAiF54Qp0nPQi-bgKqSMyLmu6m5&si=0mViHgCkCiM_9DXH",
-                "notesUrl":"https://drive.google.com/file/d/15mdejWV3TPOEwvVTX71r6p6DtdTO5SYm/view"
+                "notesUrl": "https://drive.google.com/file/d/15mdejWV3TPOEwvVTX71r6p6DtdTO5SYm/view"
               }
-
-
             ]
           },
-
           {
             "id": "electrodynamics",
             "title": "Electrodynamics",
             "playlists": [
-
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMae_Hntw2myU3dHQ417zcxn6&si=EXwPziB9WgQH2WcL",
-                "notesUrl":"https://drive.google.com/file/d/1wxv1c1942BG9E9Bm7QbChnEEDKdUP7w-/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/1wxv1c1942BG9E9Bm7QbChnEEDKdUP7w-/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PLzMBx3jQSsI2xAxxdBNsSAgw9VAGyYKI1&si=F5v_LDIFOIZccHUo",
-                "notesUrl":"https://drive.google.com/drive/folders/1YgjkUhVUGacci_dYU3MX40ZMdmlhzG4I"
+                "notesUrl": "https://drive.google.com/drive/folders/1YgjkUhVUGacci_dYU3MX40ZMdmlhzG4I"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMaeGEjLX2pJU-qqnPcyjpBiV&si=4LStZBDTlAC1JNfd",
-                "notesUrl":"https://drive.google.com/file/d/15MUnUui8qXSSVyKXpv3LoB-rIXaX--CR/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/15MUnUui8qXSSVyKXpv3LoB-rIXaX--CR/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMaf4jTvOb0KoK4jmcZKw386A&si=IbPkiv0meu6sYwE1",
-                "notesUrl":"https://drive.google.com/file/d/1wsZVp_IkK9AHsbsrOYEi882D7KgKmbyC/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/1wsZVp_IkK9AHsbsrOYEi882D7KgKmbyC/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMafFQcF0bW3sccrtnGx0FXO2&si=hQ71UgzqiPTt3cXR",
-                "notesUrl":"https://drive.google.com/file/d/1PL0kgiQhuHu9Rvamhu5OWpGRmQxt6Vhn/view?usp=sharing"
+                "notesUrl": "https://drive.google.com/file/d/1PL0kgiQhuHu9Rvamhu5OWpGRmQxt6Vhn/view?usp=sharing"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMadhXJKhZnVuDeO_0UAaqIXB&si=xaTMNw7dI_CJfT5U",
-                "notesUrl":"https://drive.google.com/file/d/174whQASeU1S8YUfA860y07EfpJfdOez-/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/174whQASeU1S8YUfA860y07EfpJfdOez-/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMacf--9QU-ep-YmRHc3e2_6v&si=EQbpFjECocNR89_E",
-                "notesUrl":"https://drive.google.com/file/d/174whQASeU1S8YUfA860y07EfpJfdOez-/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/174whQASeU1S8YUfA860y07EfpJfdOez-/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PLzMBx3jQSsI0u2zYhgjIoW9C_PN0wzSID&si=zmlRUTp_DZMT0FtF",
-                "notesUrl":"https://drive.google.com/file/d/1i_s-geCopJA3fo366tFfwblgi_roLJ20/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/1i_s-geCopJA3fo366tFfwblgi_roLJ20/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMadVthpkQ-MUWN5ldV_BO8op&si=AN9DohgeNeJzHV-T",
-                "notesUrl":"https://drive.google.com/file/d/1oVSTC6ishsPHFgGgUNa0yXJIcf7A5_bE/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/1oVSTC6ishsPHFgGgUNa0yXJIcf7A5_bE/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMafg7ZUZZpXS8mGSBP49fjl3&si=pONEm1E0zSNXLUVd",
-                "notesUrl":"https://drive.google.com/file/d/1YBR5O_MU-ALE2fk1eFZeCQKWV6N80tUV/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/1YBR5O_MU-ALE2fk1eFZeCQKWV6N80tUV/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PLzMBx3jQSsI3YQ8rc9gTI-P0PVWE8MC2b&si=wpmYBL72HK6mWG8d",
-                "notesUrl":"https://drive.google.com/file/d/1aCyP59AGfHTTIHhSn_i5WimF_VI2ByM7/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/1aCyP59AGfHTTIHhSn_i5WimF_VI2ByM7/view?usp=drive_link"
               }
-
             ]
           },
           {
@@ -172,31 +162,31 @@
             "playlists": [
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMaeXk9ukLRM-SS-b3e18SMwj&si=4pV1oNSpmX2yFWCM",
-                "notesUrl":"https://drive.google.com/file/d/13cCgKrS3rKlwZGvtYgrIBw0cOCzDRrCa/view?usp=sharing"
+                "notesUrl": "https://drive.google.com/file/d/13cCgKrS3rKlwZGvtYgrIBw0cOCzDRrCa/view?usp=sharing"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMadpiaxmDasoChFugiq6K53N&si=Dnea5Kkyk0YxilKH",
-                "notesUrl":""
+                "notesUrl": ""
               },
               {
                 "id": "https://youtube.com/playlist?list=PLzMBx3jQSsI2XHwX_DWh1Kop1Udis8muG&si=0_UD0stWkfVZ_wMo",
-                "notesUrl":""
+                "notesUrl": ""
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMadYqzTASKdG_r2YQ2XP8-o9&si=JvAAPc9VCe9kW0Aq",
-                "notesUrl":"https://drive.google.com/file/d/17bP9mTkKABAbNeNmrAmrERSA6WYee5F4/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/17bP9mTkKABAbNeNmrAmrERSA6WYee5F4/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMafsz-lLF3hcCPa3ntZegP-s&si=g_wQ5HW8DNT94u3i",
-                "notesUrl":"https://drive.google.com/file/d/17XJkew5NlvEWveC88A0zWKUNnTMRmgh9/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/17XJkew5NlvEWveC88A0zWKUNnTMRmgh9/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PLzMBx3jQSsI0owcTTezf2ViTZHbk5LrbR&si=QthhWsGn2YrdXQPP",
-                "notesUrl":"https://drive.google.com/file/d/17Y3f6ifpvTiUdWDSCcBMpl7ugylsxi-d/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/17Y3f6ifpvTiUdWDSCcBMpl7ugylsxi-d/view?usp=drive_link"
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMad1pjDKqz6DZuH32ynVQjqh&si=4DlnKFZ6GEa2VbUA",
-                "notesUrl":"https://drive.google.com/file/d/17c-eV6KXascnemkqMGYgU2BZSckxnTKz/view?usp=drive_link"
+                "notesUrl": "https://drive.google.com/file/d/17c-eV6KXascnemkqMGYgU2BZSckxnTKz/view?usp=drive_link"
               }
             ]
           }
@@ -205,13 +195,173 @@
       {
         "id": "maths",
         "title": "Mathematics",
-        "comingSoon": true,
         "categories": [
           {
-            "id": "linear-algebra",
-            "title": "Linear Algebra",
+            "id": "Algebra",
+            "title": "Algebra",
             "playlists": [
-              "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafig81EHnu345hUAHXOhe46",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadF2rExT0C-TvtH2vn3dLGR",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf5Ga3nQJe-gg-0zXG77YRB",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeu--QWWngkEI10RKOXf8TF",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae1vVGOC3Ptr4qXYZOqXvJa",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacSgRRlEkUB9v-gE1yxw_rG",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeLzehBWWVD_EZL7EuaVP-X",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaex9aIhynPtk3ZO-xO_G2kJ",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafsNaawDfrQl6EhgdEiWVD6",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf-WePkSulK_zt0yfQUrZgE",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacrV8SEYwiGbrl6grKEISNc",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "trigonometry",
+            "title": "Trigonometry",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafhPkzpa16mbUDqD8d7bBhL",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafsM4VwfCbZ8Oa4i_96R09n",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaerL1K-p5sRRdzjNrqn72Rg",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacqcUtkJPTPXSrvNm_5NK-v",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "coordinate-geometry",
+            "title": "Coordinate Geometry",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf3M7rSq9M4NmLACdYuCQ_7",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadiR6WFaUTQegpdKUJRD90D",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeT3qAAgcvUXiKnM044FO44",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae6_gCoLFltXl3bmtZmOvjQ",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeaLAU22ViTSvk3T7AWxnT_",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "calculus",
+            "title": "Calculus",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMad5zB0Dh6gUw1eYK8dN7hP7",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaexM2nxZt512ESPt83EshJq",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMads1bsxLYBoJOLA3bWsY7mK",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafj2vfy6rQHtTzgA_TnJsZ_",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeewzwCJPpL65y1HV0VAiC4",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacK_BU3vfAcCOuOJtQOHNfI",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacK7OyqPwHe0rvG4KqxFIum",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafGD8xJhm9IioyF_norREYN",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf8TqINqRXRlWeuFgl6fBgf",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeukUFW7G-KjoL-K2T3B3Mg",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "vector-3d",
+            "title": "Vector & 3D Geometry",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafmea0RnicbuLD6Ly2EIr0X",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "statistics",
+            "title": "Statistics",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadco0ISV4gL7BEkzs7ki6lm",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacsfE8rJJu5YRDrW19YbbAx",
+                "notesUrl": ""
+              }
             ]
           }
         ]
@@ -219,7 +369,194 @@
       {
         "id": "chemistry",
         "title": "Chemistry",
-        "categories": []
+        "categories": [
+          {
+            "id": "physical-chemistry",
+            "title": "Physical Chemistry",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaccW6F0AgKT-mmrlAQksYCu",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafCoVdcacbzrXlRy76fOTwJ",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf71_7enQvAZ41ZdIKAFxf5",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaedwEboOyFHzyLrpVALNl_2",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadJjUIVhfb3yy8k2OgmmvYK",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeRvDnG59F_78rB1xnVGll9",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeghI_80Pllo-oJ_CfWSy59",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacYFXvzpLSoIlg0E0VZS0SJ",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeFN4bIxWXLr-6FTbZqZNeO",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeKHTVfY4er9dviHKS3gUzy",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacfcfyAANNIQOuDqHUI5weL",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadkjXXk9EiOUrn1lGbBico_",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadFwfHLDsGFGynlaFhM7FJP",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacJHCXkUt-73k--709WPvVs",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "inorganic-chemistry",
+            "title": "Inorganic Chemistry",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafTWeOy5tK5ZsfjY8BpuxS9",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae9ET3gaJB3jMt6DNT5h4Bo",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadVClFbenvxsPq7g62AMcCq",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafrSGEfB92LgHNHcJD02O29",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadIk5zPjnR2XgZi2n_7_Qwo",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMad_XS2fNetEPTFguJBVrXwd",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadgDwH13M1jouR_8PEo24QG",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacBob5iqWgldry3gKHEUipf",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacxIWVbn6uUj1kTpdYo9nOa",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMac47LLQFY_RA4IHR4CUJl5I",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafI3Li4aCyQSa-HX6WMUlak",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacB98GRxBk6Fs96_WwbyQdS",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeB0QwGTmtO7A4afsbxgn8D",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "organic-chemistry",
+            "title": "Organic Chemistry",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacJANxeuM-FvHD0VvWK-qo8",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMac-tIcsX-GmJB6Jfv5wjVTp",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf4gciHVigwW3oXX7Oa8lOd",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafc2p-SO0X7dPJGHp7kqO22",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadwg0cUeLZORu6n-bVjVBBd",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeL-Bo1AoVf8C6P1SuhNyyC",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaextKWMgtkp2liGnkRuL2FO",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacAn57fO31MAFV0S0AU6iCi",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae4Xd0YMGWEOLH0L6VgSuX5",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafuBktuLJWiMbqqqONuY6Ti",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafcoPui8OSj7I1NcanYLOZG",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf1p-a4Sr47inlPd6HHDb60",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafYSOfKgyE8Wl_uWzR2M_FU",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafkw_Mr6VzCzK2RQZindA3H",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae9BWZoNV9PZSGhv7uSIgvH",
+                "notesUrl": ""
+              }
+            ]
+          }
+        ]
       }
     ]
   },
