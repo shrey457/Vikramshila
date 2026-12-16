@@ -16,23 +16,16 @@ import {
   AutoStories,
   OfflineBolt,
 } from '@mui/icons-material';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { EXAMS } from '../data/catalog';
 import { useStore } from '../store/useStore';
 import { getExamPlaylistCount, isExamComingSoon } from '../utils/helpers';
 
 const Home = () => {
   const theme = useTheme();
-  const navigate = useNavigate();
   const preferredExam = useStore(state => state.preferredExam);
-
-  const handleStartLearningClick = () => {
-    if (preferredExam) {
-      navigate(`/exam/${preferredExam}`);
-    } else {
-      navigate('/select-exam');
-    }
-  };
+  const validPreferredExam = preferredExam && EXAMS.some(e => e.id === preferredExam) ? preferredExam : null;
+  const startTarget = validPreferredExam ? `/exam/${validPreferredExam}` : '/select-exam';
 
   return (
     <Box>
@@ -66,7 +59,8 @@ const Home = () => {
           <Button
             variant="contained"
             size="large"
-            onClick={handleStartLearningClick}
+            component={Link}
+            to={startTarget}
             sx={{ px: 4, py: 1.5, fontSize: '1.1rem' }}
             disableElevation
           >

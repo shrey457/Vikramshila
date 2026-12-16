@@ -18,6 +18,7 @@ import {
   Menu as MenuIcon,
 } from '@mui/icons-material';
 import { Link, useNavigate } from 'react-router-dom';
+import { EXAMS } from '../data/catalog';
 import { useStore } from '../store/useStore';
 import { getExamShortName } from '../utils/helpers';
 
@@ -31,13 +32,8 @@ const Navbar = ({ mode, toggleColorMode }: NavbarProps) => {
   const preferredExam = useStore(state => state.preferredExam);
   const [mobileMenuAnchor, setMobileMenuAnchor] = useState<null | HTMLElement>(null);
 
-  const handleGetStartedClick = () => {
-    if (preferredExam) {
-      navigate(`/exam/${preferredExam}`);
-    } else {
-      navigate('/select-exam');
-    }
-  };
+  const validPreferredExam = preferredExam && EXAMS.some(e => e.id === preferredExam) ? preferredExam : null;
+  const ctaTarget = validPreferredExam ? `/exam/${validPreferredExam}` : '/select-exam';
 
   const handleCloseMobileMenu = () => setMobileMenuAnchor(null);
 
@@ -59,17 +55,24 @@ const Navbar = ({ mode, toggleColorMode }: NavbarProps) => {
             <Button color="inherit" component={Link} to="/dashboard" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
               My Courses
             </Button>
-            {preferredExam && (
+            {validPreferredExam && (
               <Button 
                 color="inherit" 
-                onClick={() => navigate('/select-exam')}
+                component={Link}
+                to="/select-exam"
                 sx={{ display: { xs: 'none', sm: 'inline-flex' } }}
               >
                 Switch Goal
               </Button>
             )}
-            <Button variant="contained" onClick={handleGetStartedClick} disableElevation>
-              {preferredExam ? `${getExamShortName(preferredExam)} Prep` : 'Get Started'}
+            <Button
+              variant="contained"
+              component={Link}
+              to={ctaTarget}
+              disableElevation
+              sx={{ whiteSpace: 'nowrap' }}
+            >
+              {validPreferredExam ? `${getExamShortName(validPreferredExam)} Prep` : 'Get Started'}
             </Button>
             <IconButton
               color="inherit"
@@ -89,7 +92,7 @@ const Navbar = ({ mode, toggleColorMode }: NavbarProps) => {
               <MenuItem onClick={() => { handleCloseMobileMenu(); navigate('/dashboard'); }}>
                 My Courses
               </MenuItem>
-              {preferredExam && (
+              {validPreferredExam && (
                 <MenuItem onClick={() => { handleCloseMobileMenu(); navigate('/select-exam'); }}>
                   Switch Goal
                 </MenuItem>

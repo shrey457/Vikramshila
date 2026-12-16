@@ -110,10 +110,12 @@ function App() {
     setMode((prevMode) => (prevMode === 'light' ? 'dark' : 'light'));
   };
 
+  const routerBasename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Router basename={import.meta.env.BASE_URL}>
+      <Router basename={routerBasename}>
         <Layout mode={mode} toggleColorMode={toggleColorMode}>
           <Routes>
             <Route path="/" element={<Home />} />

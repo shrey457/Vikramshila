@@ -138,13 +138,23 @@ const ExamDetail = () => {
             <Alert
               severity="info"
               icon={<Schedule />}
-              sx={{ mb: 4, borderRadius: 3, alignItems: 'center' }}
+              sx={{
+                mb: 4,
+                borderRadius: 3,
+                flexDirection: { xs: 'column', sm: 'row' },
+                alignItems: { xs: 'flex-start', sm: 'center' },
+                '& .MuiAlert-action': {
+                  pl: { xs: 0, sm: 2 },
+                  pt: { xs: 1, sm: 0.5 },
+                  ml: { xs: 0, sm: 'auto' },
+                },
+              }}
               action={
-                <Stack direction="row" spacing={1}>
-                  <Button color="inherit" size="small" onClick={() => navigate('/exam/jee?subject=physics')} sx={{ fontWeight: 700 }}>
+                <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
+                  <Button color="inherit" size="small" onClick={() => navigate('/exam/jee?subject=physics')} sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
                     JEE Physics
                   </Button>
-                  <Button color="inherit" size="small" onClick={() => navigate('/dashboard')} sx={{ fontWeight: 700 }}>
+                  <Button color="inherit" size="small" onClick={() => navigate('/dashboard')} sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
                     Import Playlist
                   </Button>
                 </Stack>

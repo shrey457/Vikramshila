@@ -149,14 +149,11 @@ const Dashboard = () => {
           sx={{ 
             mb: 3, 
             display: 'flex', 
-            flexDirection: 'row', 
-            gap: 2, 
-            alignItems: 'center',
-            overflowX: 'auto',
-            pt: 1.5, // Padding for floating labels
-            pb: 1, // Padding for scrollbar
-            '&::-webkit-scrollbar': { height: 6 },
-            '&::-webkit-scrollbar-thumb': { backgroundColor: 'divider', borderRadius: 3 }
+            flexDirection: { xs: 'column', sm: 'row' }, 
+            flexWrap: { sm: 'wrap' },
+            gap: 1.5, 
+            alignItems: { xs: 'stretch', sm: 'center' },
+            pt: 1,
           }}
         >
           {/* Search bar */}
@@ -165,7 +162,7 @@ const Dashboard = () => {
             placeholder="Search courses..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            sx={{ flexShrink: 0, minWidth: 220 }}
+            sx={{ width: { xs: '100%', sm: 240 } }}
             slotProps={{
               input: {
                 startAdornment: <Search sx={{ color: 'text.disabled', mr: 1, fontSize: 20 }} />,
@@ -177,42 +174,45 @@ const Dashboard = () => {
             }}
           />
 
-          {/* Exam dropdown */}
-          <FormControl size="small" sx={{ minWidth: 160, flexShrink: 0 }}>
-            <InputLabel>Exam</InputLabel>
-            <Select
-              label="Exam"
-              value={filterExam}
-              onChange={e => { setFilterExam(e.target.value); setFilterSubject(''); }}
-              sx={{ borderRadius: 3 }}
-              MenuProps={{ slotProps: { paper: { style: { maxHeight: 48 * 3.5 } } } }}
-            >
-              <MenuItem value=""><em>All Exams</em></MenuItem>
-              {EXAMS.map(exam => (
-                <MenuItem key={exam.id} value={exam.id}>{exam.title}</MenuItem>
-              ))}
-              {enrolledCourses.some(c => c.exam === '__other__') && (
-                <MenuItem value="__other__">Other / Custom</MenuItem>
-              )}
-            </Select>
-          </FormControl>
+          {/* Exam + Subject dropdowns */}
+          <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', width: { xs: '100%', sm: 'auto' } }}>
+            {/* Exam dropdown */}
+            <FormControl size="small" sx={{ flex: { xs: 1, sm: '0 0 auto' }, minWidth: { xs: 0, sm: 160 } }}>
+              <InputLabel>Exam</InputLabel>
+              <Select
+                label="Exam"
+                value={filterExam}
+                onChange={e => { setFilterExam(e.target.value); setFilterSubject(''); }}
+                sx={{ borderRadius: 3 }}
+                MenuProps={{ slotProps: { paper: { style: { maxHeight: 48 * 3.5 } } } }}
+              >
+                <MenuItem value=""><em>All Exams</em></MenuItem>
+                {EXAMS.map(exam => (
+                  <MenuItem key={exam.id} value={exam.id}>{exam.title}</MenuItem>
+                ))}
+                {enrolledCourses.some(c => c.exam === '__other__') && (
+                  <MenuItem value="__other__">Other / Custom</MenuItem>
+                )}
+              </Select>
+            </FormControl>
 
-          {/* Subject dropdown — disabled until exam is chosen */}
-          <FormControl size="small" sx={{ minWidth: 160, flexShrink: 0 }} disabled={!filterExam}>
-            <InputLabel>Subject</InputLabel>
-            <Select
-              label="Subject"
-              value={filterSubject}
-              onChange={e => setFilterSubject(e.target.value)}
-              sx={{ borderRadius: 3 }}
-              MenuProps={{ slotProps: { paper: { style: { maxHeight: 48 * 3.5 } } } }}
-            >
-              <MenuItem value=""><em>All Subjects</em></MenuItem>
-              {enrolledSubjectsForExam.map(subject => (
-                <MenuItem key={subject} value={subject}>{subject}</MenuItem>
-              ))}
-            </Select>
-          </FormControl>
+            {/* Subject dropdown — disabled until exam is chosen */}
+            <FormControl size="small" sx={{ flex: { xs: 1, sm: '0 0 auto' }, minWidth: { xs: 0, sm: 160 } }} disabled={!filterExam}>
+              <InputLabel>Subject</InputLabel>
+              <Select
+                label="Subject"
+                value={filterSubject}
+                onChange={e => setFilterSubject(e.target.value)}
+                sx={{ borderRadius: 3 }}
+                MenuProps={{ slotProps: { paper: { style: { maxHeight: 48 * 3.5 } } } }}
+              >
+                <MenuItem value=""><em>All Subjects</em></MenuItem>
+                {enrolledSubjectsForExam.map(subject => (
+                  <MenuItem key={subject} value={subject}>{subject}</MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </Box>
 
           {/* Clear button — only when filters are active */}
           {(filterExam || filterSubject || searchQuery) && (
@@ -221,7 +221,7 @@ const Dashboard = () => {
               size="small"
               color="error"
               onClick={() => { setFilterExam(''); setFilterSubject(''); setSearchQuery(''); }}
-              sx={{ borderRadius: 3, height: 40, whiteSpace: 'nowrap', flexShrink: 0 }}
+              sx={{ borderRadius: 3, height: 40, whiteSpace: 'nowrap', alignSelf: { xs: 'flex-start', sm: 'center' } }}
             >
               Clear
             </Button>
