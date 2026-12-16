@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   AppBar,
   Toolbar,
@@ -7,10 +8,14 @@ import {
   Button,
   Stack,
   Box,
+  Menu,
+  MenuItem,
+  Tooltip,
 } from '@mui/material';
 import {
   Brightness4,
   Brightness7,
+  Menu as MenuIcon,
 } from '@mui/icons-material';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../store/useStore';
@@ -24,6 +29,7 @@ interface NavbarProps {
 const Navbar = ({ mode, toggleColorMode }: NavbarProps) => {
   const navigate = useNavigate();
   const preferredExam = useStore(state => state.preferredExam);
+  const [mobileMenuAnchor, setMobileMenuAnchor] = useState<null | HTMLElement>(null);
 
   const handleGetStartedClick = () => {
     if (preferredExam) {
@@ -32,6 +38,8 @@ const Navbar = ({ mode, toggleColorMode }: NavbarProps) => {
       navigate('/select-exam');
     }
   };
+
+  const handleCloseMobileMenu = () => setMobileMenuAnchor(null);
 
   return (
     <AppBar component="header" position="sticky" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider', bgcolor: 'background.default', color: 'text.primary' }}>
@@ -43,17 +51,19 @@ const Navbar = ({ mode, toggleColorMode }: NavbarProps) => {
             </Typography>
           </Box>
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-            <IconButton onClick={toggleColorMode} color="inherit">
-              {mode === 'dark' ? <Brightness7 /> : <Brightness4 />}
-            </IconButton>
-            <Button color="inherit" component={Link} to="/dashboard" sx={{ display: { xs: 'none', sm: 'block' } }}>
+            <Tooltip title={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
+              <IconButton onClick={toggleColorMode} color="inherit" aria-label="Toggle color mode">
+                {mode === 'dark' ? <Brightness7 /> : <Brightness4 />}
+              </IconButton>
+            </Tooltip>
+            <Button color="inherit" component={Link} to="/dashboard" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
               My Courses
             </Button>
             {preferredExam && (
               <Button 
                 color="inherit" 
                 onClick={() => navigate('/select-exam')}
-                sx={{ display: { xs: 'none', sm: 'block' } }}
+                sx={{ display: { xs: 'none', sm: 'inline-flex' } }}
               >
                 Switch Goal
               </Button>
@@ -61,6 +71,30 @@ const Navbar = ({ mode, toggleColorMode }: NavbarProps) => {
             <Button variant="contained" onClick={handleGetStartedClick} disableElevation>
               {preferredExam ? `${getExamShortName(preferredExam)} Prep` : 'Get Started'}
             </Button>
+            <IconButton
+              color="inherit"
+              aria-label="Open navigation menu"
+              onClick={(e) => setMobileMenuAnchor(e.currentTarget)}
+              sx={{ display: { xs: 'inline-flex', sm: 'none' } }}
+            >
+              <MenuIcon />
+            </IconButton>
+            <Menu
+              anchorEl={mobileMenuAnchor}
+              open={Boolean(mobileMenuAnchor)}
+              onClose={handleCloseMobileMenu}
+              anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+              transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+            >
+              <MenuItem onClick={() => { handleCloseMobileMenu(); navigate('/dashboard'); }}>
+                My Courses
+              </MenuItem>
+              {preferredExam && (
+                <MenuItem onClick={() => { handleCloseMobileMenu(); navigate('/select-exam'); }}>
+                  Switch Goal
+                </MenuItem>
+              )}
+            </Menu>
           </Stack>
         </Toolbar>
       </Container>

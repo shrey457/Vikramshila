@@ -72,10 +72,14 @@ export const useStore = create<VikramshilaState>()(
       },
 
       unenrollCourse: (playlistId) => {
-        set((state) => ({
-          enrolledCourses: state.enrolledCourses.filter((c) => c.playlistId !== playlistId),
-          progress: { ...state.progress, [playlistId]: [] }
-        }));
+        set((state) => {
+          const restProgress = { ...state.progress };
+          delete restProgress[playlistId];
+          return {
+            enrolledCourses: state.enrolledCourses.filter((c) => c.playlistId !== playlistId),
+            progress: restProgress,
+          };
+        });
       },
 
       renameCourse: (playlistId, newTitle) => {
@@ -143,12 +147,16 @@ export const useStore = create<VikramshilaState>()(
       },
 
       addNote: (videoId, text, timestamp) => {
+        const noteId =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
         set((state) => ({
           notes: {
             ...state.notes,
             [videoId]: [
               ...(state.notes[videoId] || []),
-              { id: crypto.randomUUID(), text, timestamp }
+              { id: noteId, text, timestamp }
             ]
           }
         }));

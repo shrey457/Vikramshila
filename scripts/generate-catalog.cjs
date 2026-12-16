@@ -322,6 +322,7 @@ export interface Category {
 export interface Subject {
   id: string;
   title: string;
+  comingSoon?: boolean;
   categories: Category[];
 }
 
@@ -329,6 +330,7 @@ export interface Exam {
   id: string;
   title: string;
   description: string;
+  comingSoon?: boolean;
   subjects: Subject[];
 }
 

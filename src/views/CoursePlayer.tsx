@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Box,
   Typography,
@@ -23,9 +23,12 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  CircularProgress,
+  Alert,
 } from '@mui/material';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getExamShortName } from '../utils/helpers';
+import { getExamShortName, isValidYouTubeId, sanitizeHttpUrl } from '../utils/helpers';
+import { fetchPlaylist } from '../utils/youtube';
 import {
   ArrowBack,
   CheckCircle,
@@ -45,13 +48,13 @@ import {
   DownloadOutlined,
   Description,
 } from '@mui/icons-material';
-import { useStore } from '../store/useStore';
-import YouTube from 'react-youtube';
+import { useStore, type Note } from '../store/useStore';
+import YouTube, { type YouTubePlayer } from 'react-youtube';
 
 type PanelView = 'playlist' | 'notes' | 'description';
 
 const formatTime = (seconds: number) => {
-  if (!seconds) return '0:00';
+  if (!seconds || seconds < 0) return '0:00';
   const m = Math.floor(seconds / 60);
   const s = Math.floor(seconds % 60);
   return `${m}:${s.toString().padStart(2, '0')}`;
@@ -60,11 +63,11 @@ const formatTime = (seconds: number) => {
 interface NotesPanelProps {
   compact?: boolean;
   currentVideoId: string | null;
-  notes: Record<string, any[]>;
+  notes: Record<string, Note[]>;
   addNote: (videoId: string, text: string, timestamp: number) => void;
   editNote: (videoId: string, noteId: string, text: string) => void;
   deleteNote: (videoId: string, noteId: string) => void;
-  player: any;
+  player: YouTubePlayer | null;
 }
 
 const NotesPanel = ({ compact = false, currentVideoId, notes, addNote, editNote, deleteNote, player }: NotesPanelProps) => {
@@ -73,12 +76,13 @@ const NotesPanel = ({ compact = false, currentVideoId, notes, addNote, editNote,
   const [editVal, setEditVal] = useState('');
   const [noteText, setNoteText] = useState('');
   const [noteSaved, setNoteSaved] = useState(false);
+  const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setNoteText('');
-    setNoteSaved(false);
-    setEditingId(null);
-  }, [currentVideoId]);
+    return () => {
+      if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
+    };
+  }, []);
 
   const handleSaveNew = () => {
     if (!currentVideoId || !noteText.trim()) return;
@@ -86,7 +90,8 @@ const NotesPanel = ({ compact = false, currentVideoId, notes, addNote, editNote,
     addNote(currentVideoId, noteText.trim(), currentTime);
     setNoteText('');
     setNoteSaved(true);
-    setTimeout(() => setNoteSaved(false), 2000);
+    if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
+    savedTimerRef.current = setTimeout(() => setNoteSaved(false), 2000);
   };
 
   const handleSaveEdit = (id: string) => {
@@ -135,10 +140,10 @@ const NotesPanel = ({ compact = false, currentVideoId, notes, addNote, editNote,
               {formatTime(n.timestamp)}
             </Typography>
             <Box>
-              <IconButton size="small" onClick={() => { setEditingId(n.id); setEditVal(n.text); }} sx={{ p: 0.5 }}>
+              <IconButton size="small" aria-label="Edit note" onClick={() => { setEditingId(n.id); setEditVal(n.text); }} sx={{ p: 0.5 }}>
                 <EditOutlined fontSize="small" />
               </IconButton>
-              <IconButton size="small" color="error" onClick={() => currentVideoId && deleteNote(currentVideoId, n.id)} sx={{ p: 0.5 }}>
+              <IconButton size="small" color="error" aria-label="Delete note" onClick={() => currentVideoId && deleteNote(currentVideoId, n.id)} sx={{ p: 0.5 }}>
                 <DeleteOutlined fontSize="small" />
               </IconButton>
             </Box>
@@ -181,7 +186,7 @@ const NotesPanel = ({ compact = false, currentVideoId, notes, addNote, editNote,
             startIcon={<SaveOutlined fontSize="small" />}
             disableElevation
             sx={{ borderRadius: 2, fontWeight: 700 }}
-            disabled={!noteText.trim()}
+            disabled={!noteText.trim() || !currentVideoId}
           >
             Add Note
           </Button>
@@ -200,22 +205,59 @@ const CoursePlayer = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-  const { enrolledCourses, progress, toggleVideoCompletion, removeVideo, moveVideo, notes, addNote, editNote, deleteNote } = useStore();
+  const { enrolledCourses, enrollCourse, progress, toggleVideoCompletion, removeVideo, moveVideo, notes, addNote, editNote, deleteNote } = useStore();
   const course = enrolledCourses.find(c => c.playlistId === playlistId);
   const completedVideos = playlistId ? progress[playlistId] || [] : [];
 
-  const [currentVideoId, setCurrentVideoId] = useState<string | null>(null);
+  const [selectedVideoId, setSelectedVideoId] = useState<string | null>(null);
   const [sidebarView, setSidebarView] = useState<PanelView>('playlist');
   const [mobileTab, setMobileTab] = useState<PanelView>('playlist');
-  const [player, setPlayer] = useState<any>(null);
+  const [player, setPlayer] = useState<YouTubePlayer | null>(null);
   const [openRename, setOpenRename] = useState(false);
   const [renameTitle, setRenameTitle] = useState('');
+  const [refetchErrorState, setRefetchErrorState] = useState<{ playlistId: string; message: string } | null>(null);
 
+  const youtubeOpts = useMemo(
+    () => ({ width: '100%', height: '100%', playerVars: { autoplay: 1 as const, rel: 0 as const } }),
+    []
+  );
+
+  const currentVideoId =
+    course && course.videos.length > 0
+      ? (selectedVideoId && course.videos.some(v => v.id === selectedVideoId)
+          ? selectedVideoId
+          : course.videos[0].id)
+      : null;
+
+  const refetchError = refetchErrorState && refetchErrorState.playlistId === playlistId ? refetchErrorState.message : '';
+  const refetching = Boolean(course && course.videos.length === 0 && playlistId && !refetchError);
+
+  // Recover legacy courses enrolled with 0 videos
   useEffect(() => {
-    if (course && course.videos.length > 0 && !currentVideoId) {
-      setCurrentVideoId(course.videos[0].id);
-    }
-  }, [course, currentVideoId]);
+    if (!course || course.videos.length > 0 || !playlistId || refetchError) return;
+    let cancelled = false;
+    fetchPlaylist(playlistId)
+      .then((data) => {
+        if (cancelled) return;
+        enrollCourse({
+          ...course,
+          title: course.title || data.title,
+          description: course.description || data.description,
+          thumbnail: course.thumbnail || data.thumbnail,
+          videos: data.videos,
+        });
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setRefetchErrorState({
+          playlistId,
+          message: err instanceof Error ? err.message : 'Failed to load playlist videos.',
+        });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [course, playlistId, refetchError, enrollCourse]);
 
   if (!course) {
     return (
@@ -226,28 +268,48 @@ const CoursePlayer = () => {
     );
   }
 
+  const safeNotesUrl = sanitizeHttpUrl(course.notesUrl);
   const currentIndex = course.videos.findIndex(v => v.id === currentVideoId);
-  const currentVideo = course.videos[currentIndex] || course.videos[0];
+  const currentVideo = currentIndex >= 0 ? course.videos[currentIndex] : course.videos[0];
   const completionPercent = course.videos.length > 0
     ? Math.round((completedVideos.length / course.videos.length) * 100)
     : 0;
   const isCurrentCompleted = currentVideoId ? completedVideos.includes(currentVideoId) : false;
 
   const goToVideo = (id: string) => {
-    setCurrentVideoId(id);
+    setSelectedVideoId(id);
     if (isMobile) setMobileTab('playlist');
   };
 
   const goNext = () => {
-    if (currentIndex < course.videos.length - 1) goToVideo(course.videos[currentIndex + 1].id);
+    if (currentIndex >= 0 && currentIndex < course.videos.length - 1) {
+      goToVideo(course.videos[currentIndex + 1].id);
+    }
   };
 
   const goPrev = () => {
-    if (currentIndex > 0) goToVideo(course.videos[currentIndex - 1].id);
+    if (currentIndex > 0) {
+      goToVideo(course.videos[currentIndex - 1].id);
+    }
   };
 
-  // ─── Playlist List (shared) ─────────────────────────────────────
-  const PlaylistList = () => (
+  // ─── Playlist List (JSX element to preserve scroll position) ───
+  const playlistListContent = course.videos.length === 0 ? (
+    <Box sx={{ p: 4, textAlign: 'center' }}>
+      {refetching ? (
+        <Stack spacing={1.5} sx={{ alignItems: 'center' }}>
+          <CircularProgress size={28} />
+          <Typography variant="body2" color="text.secondary">Loading playlist videos...</Typography>
+        </Stack>
+      ) : refetchError ? (
+        <Alert severity="error" sx={{ borderRadius: 2, textAlign: 'left' }}>{refetchError}</Alert>
+      ) : (
+        <Typography variant="body2" color="text.secondary">
+          No videos remain in this course.
+        </Typography>
+      )}
+    </Box>
+  ) : (
     <List sx={{ py: 0 }}>
       {course.videos.map((video, index) => {
         const isCompleted = completedVideos.includes(video.id);
@@ -261,7 +323,7 @@ const CoursePlayer = () => {
                 bgcolor: isActive
                   ? (theme.palette.mode === 'dark' ? 'rgba(99,102,241,0.12)' : 'rgba(99,102,241,0.08)')
                   : 'transparent',
-                '&:hover .row-actions': { opacity: 1 },
+                '&:hover .row-actions, &:focus-within .row-actions': { opacity: 1 },
               }}
             >
               <ListItemButton
@@ -270,8 +332,13 @@ const CoursePlayer = () => {
               >
                 <Box
                   component="img"
-                  src={`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`}
-                  sx={{ width: 88, height: 50, borderRadius: 1, objectFit: 'cover', flexShrink: 0 }}
+                  alt={video.title}
+                  src={
+                    isValidYouTubeId(video.id)
+                      ? `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`
+                      : sanitizeHttpUrl(video.thumbnail) || ''
+                  }
+                  sx={{ width: 88, height: 50, borderRadius: 1, objectFit: 'cover', flexShrink: 0, bgcolor: 'action.hover' }}
                 />
                 <Box sx={{ flexGrow: 1, minWidth: 0 }}>
                   <Typography
@@ -296,6 +363,7 @@ const CoursePlayer = () => {
               {/* Complete toggle */}
               <IconButton
                 size="small"
+                aria-label={isCompleted ? `Mark ${video.title} incomplete` : `Mark ${video.title} complete`}
                 onClick={e => { e.stopPropagation(); toggleVideoCompletion(course.playlistId, video.id); }}
                 color={isCompleted ? 'primary' : 'default'}
                 sx={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', p: 0.5 }}
@@ -306,26 +374,26 @@ const CoursePlayer = () => {
                 }
               </IconButton>
 
-              {/* Hover action strip — left of thumbnail */}
+              {/* Action strip — left of thumbnail */}
               <Box className="row-actions" sx={{
                 position: 'absolute', left: 0, top: 0, bottom: 0,
                 display: 'flex', flexDirection: 'column', justifyContent: 'center',
-                opacity: 0, transition: '0.15s',
+                opacity: { xs: 0.75, md: 0 }, transition: '0.15s',
                 bgcolor: isActive
                   ? (theme.palette.mode === 'dark' ? 'rgba(99,102,241,0.2)' : 'rgba(99,102,241,0.1)')
                   : 'background.paper',
                 borderRight: 1, borderColor: 'divider',
                 px: 0.25, zIndex: 1,
               }}>
-                <IconButton size="small" onClick={() => moveVideo(course.playlistId, video.id, 'up')} disabled={index === 0} sx={{ p: 0.25 }}>
+                <IconButton size="small" aria-label="Move video up" onClick={() => moveVideo(course.playlistId, video.id, 'up')} disabled={index === 0} sx={{ p: 0.25 }}>
                   <KeyboardArrowUp sx={{ fontSize: 16 }} />
                 </IconButton>
                 <Tooltip title="Remove from playlist">
-                  <IconButton size="small" color="error" onClick={e => { e.stopPropagation(); removeVideo(course.playlistId, video.id); }} sx={{ p: 0.25 }}>
+                  <IconButton size="small" color="error" aria-label="Remove video" onClick={e => { e.stopPropagation(); removeVideo(course.playlistId, video.id); }} sx={{ p: 0.25 }}>
                     <DeleteOutlined sx={{ fontSize: 16 }} />
                   </IconButton>
                 </Tooltip>
-                <IconButton size="small" onClick={() => moveVideo(course.playlistId, video.id, 'down')} disabled={index === course.videos.length - 1} sx={{ p: 0.25 }}>
+                <IconButton size="small" aria-label="Move video down" onClick={() => moveVideo(course.playlistId, video.id, 'down')} disabled={index === course.videos.length - 1} sx={{ p: 0.25 }}>
                   <KeyboardArrowDown sx={{ fontSize: 16 }} />
                 </IconButton>
               </Box>
@@ -337,16 +405,16 @@ const CoursePlayer = () => {
     </List>
   );
 
-
-
-  // ─── Description Panel (shared) ────────────────────────────────
-  const DescriptionPanel = () => (
+  // ─── Description Panel ─────────────────────────────────────────
+  const descriptionPanelContent = (
     <Box sx={{ p: 2.5 }}>
       <Typography variant="body1" sx={{ fontWeight: 700, mb: 0.5, lineHeight: 1.4 }}>
-        {currentVideo?.title}
+        {currentVideo?.title || course.title}
       </Typography>
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
-        Video #{currentIndex + 1} of {course.videos.length} · {course.title}
+        {course.videos.length > 0 && currentIndex >= 0
+          ? `Video #${currentIndex + 1} of ${course.videos.length} · ${course.title}`
+          : course.title}
       </Typography>
       <Divider sx={{ mb: 2 }} />
       <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
@@ -355,40 +423,82 @@ const CoursePlayer = () => {
     </Box>
   );
 
-  // ─── Desktop Sidebar ────────────────────────────────────────────
-  const DesktopSidebar = () => (
-    <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.paper' }}>
-      {/* Sidebar Header */}
-      <Box sx={{
-        px: 2, py: 1.5, borderBottom: 1, borderColor: 'divider',
-        bgcolor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
-        display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0,
-      }}>
-        {sidebarView !== 'playlist' && (
-          <IconButton size="small" onClick={() => setSidebarView('playlist')} sx={{ mr: 0.5 }}>
-            <ArrowBackIosNew fontSize="small" />
-          </IconButton>
-        )}
-        <Box sx={{ minWidth: 0 }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
-            {sidebarView === 'playlist' && 'Course Content'}
-            {sidebarView === 'notes' && 'Notes'}
-            {sidebarView === 'description' && 'Description'}
-          </Typography>
-          {sidebarView === 'playlist'
-            ? <Typography variant="caption" color="text.secondary">{completedVideos.length}/{course.videos.length} completed</Typography>
-            : <Typography variant="caption" color="text.secondary" sx={{ display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{currentVideo?.title}</Typography>
-          }
+  const renderVideoPlayer = () => {
+    if (refetching) {
+      return (
+        <Box sx={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 1.5, color: 'grey.300' }}>
+          <CircularProgress color="primary" />
+          <Typography variant="body2">Loading course videos...</Typography>
         </Box>
-      </Box>
+      );
+    }
+    if (!currentVideoId || !isValidYouTubeId(currentVideoId)) {
+      return (
+        <Box sx={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 1.5, p: 3, textAlign: 'center', color: 'grey.400' }}>
+          <Typography variant="body1" sx={{ fontWeight: 600 }}>
+            {refetchError || 'No playable video selected.'}
+          </Typography>
+          <Button variant="outlined" size="small" onClick={() => navigate('/dashboard')} sx={{ borderRadius: 2 }}>
+            Back to My Courses
+          </Button>
+        </Box>
+      );
+    }
+    return (
+      <YouTube
+        videoId={currentVideoId}
+        opts={youtubeOpts}
+        onReady={(e) => setPlayer(e.target)}
+        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+      />
+    );
+  };
 
-      {/* Sidebar Body */}
-      <Box sx={{ flexGrow: 1, overflowY: 'auto' }}>
-        {sidebarView === 'playlist' && <PlaylistList />}
-        {sidebarView === 'notes' && <NotesPanel currentVideoId={currentVideoId} notes={notes} addNote={addNote} editNote={editNote} deleteNote={deleteNote} player={player} />}
-        {sidebarView === 'description' && <DescriptionPanel />}
-      </Box>
-    </Box>
+  // ─── Rename Dialog ─────────────────────────────────────────────
+  const renameDialog = (
+    <Dialog 
+      open={openRename} 
+      onClose={() => setOpenRename(false)} 
+      maxWidth="xs" 
+      fullWidth 
+      slotProps={{ paper: { sx: { borderRadius: 5, p: 1 } } }}
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (renameTitle.trim() && playlistId) {
+            useStore.getState().renameCourse(playlistId, renameTitle.trim());
+            setOpenRename(false);
+          }
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 800, pb: 1 }}>Rename Course</DialogTitle>
+        <DialogContent>
+          <TextField
+            autoFocus
+            fullWidth
+            value={renameTitle}
+            onChange={e => setRenameTitle(e.target.value)}
+            variant="outlined"
+            size="small"
+            sx={{ mt: 1 }}
+            slotProps={{ input: { sx: { borderRadius: 2 } } }}
+          />
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button type="button" onClick={() => setOpenRename(false)} sx={{ borderRadius: 2 }}>Cancel</Button>
+          <Button 
+            type="submit"
+            variant="contained" 
+            disabled={!renameTitle.trim()}
+            sx={{ borderRadius: 2 }}
+            disableElevation
+          >
+            Save
+          </Button>
+        </DialogActions>
+      </form>
+    </Dialog>
   );
 
   // ═══════════════════════════════════════════════════════════════
@@ -396,20 +506,21 @@ const CoursePlayer = () => {
   // ═══════════════════════════════════════════════════════════════
   if (isMobile) {
     return (
-      <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default', overflow: 'hidden' }}>
+      <Box sx={{ height: ['100vh', '100dvh'], display: 'flex', flexDirection: 'column', bgcolor: 'background.default', overflow: 'hidden' }}>
         {/* Header */}
         <Paper elevation={0} sx={{ borderBottom: 1, borderColor: 'divider', px: 1.5, py: 0.75, bgcolor: 'background.paper', flexShrink: 0 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <IconButton onClick={() => navigate('/dashboard')} size="small"><ArrowBack /></IconButton>
+            <IconButton onClick={() => navigate('/dashboard')} size="small" aria-label="Back to dashboard"><ArrowBack /></IconButton>
             <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-              <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', mb: 0.25, flexWrap: 'wrap', gap: 0.5 }}>
-                <Typography variant="caption" sx={{ fontWeight: 800, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', mr: 0.25 }}>
+              <Stack direction="row" useFlexGap sx={{ alignItems: 'center', mb: 0.25, flexWrap: 'wrap', gap: 0.5 }}>
+                <Typography variant="caption" sx={{ fontWeight: 800, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', minWidth: 0, maxWidth: '100%' }}>
                   {course.title}
                 </Typography>
                 <IconButton 
                   size="small" 
+                  aria-label="Rename course"
                   onClick={() => { setRenameTitle(course.title); setOpenRename(true); }}
-                  sx={{ p: 0.25, mr: 0.5, opacity: 0.6, '&:hover': { opacity: 1 } }}
+                  sx={{ p: 0.25, opacity: 0.6, '&:hover': { opacity: 1 } }}
                 >
                   <EditOutlined fontSize="small" style={{ fontSize: 12 }} />
                 </IconButton>
@@ -453,12 +564,13 @@ const CoursePlayer = () => {
                 </Typography>
               </Box>
             </Box>
-            {course.notesUrl && (
+            {safeNotesUrl && (
               <IconButton
                 color="success"
-                href={course.notesUrl}
+                href={safeNotesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Download Handwritten Notes"
                 size="small"
                 sx={{ flexShrink: 0, ml: 1, bgcolor: 'rgba(16, 185, 129, 0.05)' }}
               >
@@ -470,14 +582,7 @@ const CoursePlayer = () => {
 
         {/* Video — fixed at top, always visible */}
         <Box sx={{ position: 'relative', width: '100%', pt: '56.25%', bgcolor: '#000', flexShrink: 0 }}>
-            {currentVideoId && (
-              <YouTube
-                videoId={currentVideoId}
-                opts={{ width: '100%', height: '100%', playerVars: { autoplay: 1, rel: 0 } }}
-                onReady={(e) => setPlayer(e.target)}
-                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-              />
-            )}
+          {renderVideoPlayer()}
         </Box>
 
         {/* Controls strip */}
@@ -490,22 +595,24 @@ const CoursePlayer = () => {
           gap: 0.25,
         }}>
           <Tooltip title="Previous"><span>
-            <IconButton onClick={goPrev} disabled={currentIndex <= 0} size="small"><SkipPrevious /></IconButton>
+            <IconButton onClick={goPrev} disabled={currentIndex <= 0} size="small" aria-label="Previous video"><SkipPrevious /></IconButton>
           </span></Tooltip>
           <Tooltip title="Next"><span>
-            <IconButton onClick={goNext} disabled={currentIndex >= course.videos.length - 1} size="small"><SkipNext /></IconButton>
+            <IconButton onClick={goNext} disabled={currentIndex < 0 || currentIndex >= course.videos.length - 1} size="small" aria-label="Next video"><SkipNext /></IconButton>
           </span></Tooltip>
           <Divider orientation="vertical" flexItem sx={{ mx: 0.25 }} />
           <IconButton
             onClick={() => currentVideoId && toggleVideoCompletion(course.playlistId, currentVideoId)}
+            disabled={!currentVideoId}
             size="small"
+            aria-label={isCurrentCompleted ? 'Mark incomplete' : 'Mark complete'}
             color={isCurrentCompleted ? 'primary' : 'default'}
           >
             {isCurrentCompleted ? <CheckCircle fontSize="small" /> : <CheckCircleOutlined fontSize="small" />}
           </IconButton>
           <Typography
             variant="caption"
-            sx={{ fontWeight: 600, color: isCurrentCompleted ? 'primary.main' : 'text.secondary', cursor: 'pointer', fontSize: '0.7rem' }}
+            sx={{ fontWeight: 600, color: isCurrentCompleted ? 'primary.main' : 'text.secondary', cursor: currentVideoId ? 'pointer' : 'default', fontSize: '0.7rem' }}
             onClick={() => currentVideoId && toggleVideoCompletion(course.playlistId, currentVideoId)}
           >
             {isCurrentCompleted ? 'Done' : 'Mark done'}
@@ -528,10 +635,11 @@ const CoursePlayer = () => {
 
         {/* Tab content — scrollable */}
         <Box sx={{ flexGrow: 1, overflowY: 'auto', bgcolor: 'background.default' }}>
-          {mobileTab === 'playlist' && <PlaylistList />}
-          {mobileTab === 'notes' && <NotesPanel compact currentVideoId={currentVideoId} notes={notes} addNote={addNote} editNote={editNote} deleteNote={deleteNote} player={player} />}
-          {mobileTab === 'description' && <DescriptionPanel />}
+          {mobileTab === 'playlist' && playlistListContent}
+          {mobileTab === 'notes' && <NotesPanel key={currentVideoId ?? 'none'} compact currentVideoId={currentVideoId} notes={notes} addNote={addNote} editNote={editNote} deleteNote={deleteNote} player={player} />}
+          {mobileTab === 'description' && descriptionPanelContent}
         </Box>
+        {renameDialog}
       </Box>
     );
   }
@@ -540,21 +648,22 @@ const CoursePlayer = () => {
   // DESKTOP LAYOUT
   // ═══════════════════════════════════════════════════════════════
   return (
-    <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default', overflow: 'hidden' }}>
+    <Box sx={{ height: ['100vh', '100dvh'], display: 'flex', flexDirection: 'column', bgcolor: 'background.default', overflow: 'hidden' }}>
       {/* Header */}
       <Paper elevation={0} sx={{ borderBottom: 1, borderColor: 'divider', px: 2, py: 1, bgcolor: 'background.paper', flexShrink: 0 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          <IconButton onClick={() => navigate('/dashboard')} size="small"><ArrowBack /></IconButton>
+          <IconButton onClick={() => navigate('/dashboard')} size="small" aria-label="Back to dashboard"><ArrowBack /></IconButton>
           <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 0.5, flexWrap: 'wrap', gap: 0.5 }}>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', mr: 0.25 }}>
+            <Stack direction="row" useFlexGap sx={{ alignItems: 'center', mb: 0.5, flexWrap: 'wrap', gap: 0.75 }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 800, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', minWidth: 0 }}>
                 {course.title}
               </Typography>
               <Tooltip title="Rename Course">
                 <IconButton 
                   size="small" 
+                  aria-label="Rename course"
                   onClick={() => { setRenameTitle(course.title); setOpenRename(true); }}
-                  sx={{ p: 0.5, mr: 0.5, opacity: 0.6, '&:hover': { opacity: 1 } }}
+                  sx={{ p: 0.5, opacity: 0.6, '&:hover': { opacity: 1 } }}
                 >
                   <EditOutlined fontSize="small" />
                 </IconButton>
@@ -597,13 +706,13 @@ const CoursePlayer = () => {
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>{completedVideos.length}/{course.videos.length} done</Typography>
             </Box>
           </Box>
-          {course.notesUrl && (
+          {safeNotesUrl && (
             <Button
               variant="outlined"
               color="success"
               size="small"
               startIcon={<Description />}
-              href={course.notesUrl}
+              href={safeNotesUrl}
               target="_blank"
               rel="noopener noreferrer"
               sx={{
@@ -630,15 +739,17 @@ const CoursePlayer = () => {
       <Box sx={{ display: 'flex', flexGrow: 1, overflow: 'hidden' }}>
         {/* Video + Controls */}
         <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
-          <Box sx={{ position: 'relative', width: '100%', pt: '56.25%', bgcolor: '#000', flexShrink: 0 }}>
-            {currentVideoId && (
-              <YouTube
-                videoId={currentVideoId}
-                opts={{ width: '100%', height: '100%', playerVars: { autoplay: 1, rel: 0 } }}
-                onReady={(e) => setPlayer(e.target)}
-                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-              />
-            )}
+          <Box sx={{ width: '100%', bgcolor: '#000', flexShrink: 0 }}>
+            <Box
+              sx={{
+                position: 'relative',
+                width: 'min(100%, calc((100dvh - 135px) * 16 / 9))',
+                aspectRatio: '16 / 9',
+                mx: 'auto',
+              }}
+            >
+              {renderVideoPlayer()}
+            </Box>
           </Box>
 
           {/* Controls Bar */}
@@ -651,22 +762,22 @@ const CoursePlayer = () => {
             gap: 0.5, minHeight: 48,
           }}>
             <Tooltip title="Previous"><span>
-              <IconButton onClick={goPrev} disabled={currentIndex <= 0} size="small"><SkipPrevious /></IconButton>
+              <IconButton onClick={goPrev} disabled={currentIndex <= 0} size="small" aria-label="Previous video"><SkipPrevious /></IconButton>
             </span></Tooltip>
             <Tooltip title="Next"><span>
-              <IconButton onClick={goNext} disabled={currentIndex >= course.videos.length - 1} size="small"><SkipNext /></IconButton>
+              <IconButton onClick={goNext} disabled={currentIndex < 0 || currentIndex >= course.videos.length - 1} size="small" aria-label="Next video"><SkipNext /></IconButton>
             </span></Tooltip>
 
             <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
             <Tooltip title={isCurrentCompleted ? 'Mark Incomplete' : 'Mark Complete'}>
-              <IconButton onClick={() => currentVideoId && toggleVideoCompletion(course.playlistId, currentVideoId)} size="small" color={isCurrentCompleted ? 'primary' : 'default'}>
+              <IconButton onClick={() => currentVideoId && toggleVideoCompletion(course.playlistId, currentVideoId)} disabled={!currentVideoId} size="small" color={isCurrentCompleted ? 'primary' : 'default'}>
                 {isCurrentCompleted ? <CheckCircle /> : <CheckCircleOutlined />}
               </IconButton>
             </Tooltip>
             <Typography
               variant="caption"
-              sx={{ fontWeight: 600, color: isCurrentCompleted ? 'primary.main' : 'text.secondary', cursor: 'pointer', userSelect: 'none', mr: 0.5 }}
+              sx={{ fontWeight: 600, color: isCurrentCompleted ? 'primary.main' : 'text.secondary', cursor: currentVideoId ? 'pointer' : 'default', userSelect: 'none', mr: 0.5 }}
               onClick={() => currentVideoId && toggleVideoCompletion(course.playlistId, currentVideoId)}
             >
               {isCurrentCompleted ? 'Completed' : 'Mark done'}
@@ -675,7 +786,7 @@ const CoursePlayer = () => {
             <Box sx={{ flexGrow: 1 }} />
 
             <Tooltip title="Notes">
-              <IconButton size="small" onClick={() => setSidebarView(sidebarView === 'notes' ? 'playlist' : 'notes')} color={sidebarView === 'notes' ? 'secondary' : 'default'}>
+              <IconButton size="small" aria-label="Toggle notes panel" onClick={() => setSidebarView(sidebarView === 'notes' ? 'playlist' : 'notes')} color={sidebarView === 'notes' ? 'secondary' : 'default'}>
                 <NoteAlt fontSize="small" />
               </IconButton>
             </Tooltip>
@@ -688,7 +799,7 @@ const CoursePlayer = () => {
             <Box sx={{ width: 8 }} />
 
             <Tooltip title="Description">
-              <IconButton size="small" onClick={() => setSidebarView(sidebarView === 'description' ? 'playlist' : 'description')} color={sidebarView === 'description' ? 'primary' : 'default'}>
+              <IconButton size="small" aria-label="Toggle description panel" onClick={() => setSidebarView(sidebarView === 'description' ? 'playlist' : 'description')} color={sidebarView === 'description' ? 'primary' : 'default'}>
                 <InfoOutlined fontSize="small" />
               </IconButton>
             </Tooltip>
@@ -704,46 +815,41 @@ const CoursePlayer = () => {
 
         {/* Desktop Sidebar */}
         <Box sx={{ width: { md: 360, lg: 410 }, flexShrink: 0, borderLeft: 1, borderColor: 'divider', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-          <DesktopSidebar />
+          <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.paper' }}>
+            {/* Sidebar Header */}
+            <Box sx={{
+              px: 2, py: 1.5, borderBottom: 1, borderColor: 'divider',
+              bgcolor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+              display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0,
+            }}>
+              {sidebarView !== 'playlist' && (
+                <IconButton size="small" aria-label="Back to playlist" onClick={() => setSidebarView('playlist')} sx={{ mr: 0.5 }}>
+                  <ArrowBackIosNew fontSize="small" />
+                </IconButton>
+              )}
+              <Box sx={{ minWidth: 0 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+                  {sidebarView === 'playlist' && 'Course Content'}
+                  {sidebarView === 'notes' && 'Notes'}
+                  {sidebarView === 'description' && 'Description'}
+                </Typography>
+                {sidebarView === 'playlist'
+                  ? <Typography variant="caption" color="text.secondary">{completedVideos.length}/{course.videos.length} completed</Typography>
+                  : <Typography variant="caption" color="text.secondary" sx={{ display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{currentVideo?.title}</Typography>
+                }
+              </Box>
+            </Box>
+
+            {/* Sidebar Body */}
+            <Box sx={{ flexGrow: 1, overflowY: 'auto' }}>
+              {sidebarView === 'playlist' && playlistListContent}
+              {sidebarView === 'notes' && <NotesPanel key={currentVideoId ?? 'none'} currentVideoId={currentVideoId} notes={notes} addNote={addNote} editNote={editNote} deleteNote={deleteNote} player={player} />}
+              {sidebarView === 'description' && descriptionPanelContent}
+            </Box>
+          </Box>
         </Box>
       </Box>
-      {/* Rename Dialog */}
-      <Dialog 
-        open={openRename} 
-        onClose={() => setOpenRename(false)} 
-        maxWidth="xs" 
-        fullWidth 
-        slotProps={{ paper: { sx: { borderRadius: 5, p: 1 } } }}
-      >
-        <DialogTitle sx={{ fontWeight: 800, pb: 1 }}>Rename Course</DialogTitle>
-        <DialogContent>
-          <TextField
-            fullWidth
-            value={renameTitle}
-            onChange={e => setRenameTitle(e.target.value)}
-            variant="outlined"
-            size="small"
-            sx={{ mt: 1 }}
-            slotProps={{ input: { sx: { borderRadius: 2 } } }}
-          />
-        </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setOpenRename(false)} sx={{ borderRadius: 2 }}>Cancel</Button>
-          <Button 
-            variant="contained" 
-            onClick={() => { 
-              if (renameTitle.trim() && playlistId) {
-                useStore.getState().renameCourse(playlistId, renameTitle.trim());
-                setOpenRename(false);
-              }
-            }}
-            sx={{ borderRadius: 2 }}
-            disableElevation
-          >
-            Save
-          </Button>
-        </DialogActions>
-      </Dialog>
+      {renameDialog}
     </Box>
   );
 };

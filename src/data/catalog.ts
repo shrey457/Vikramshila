@@ -17,6 +17,7 @@ export interface Category {
 export interface Subject {
   id: string;
   title: string;
+  comingSoon?: boolean;
   categories: Category[];
 }
 
@@ -24,6 +25,7 @@ export interface Exam {
   id: string;
   title: string;
   description: string;
+  comingSoon?: boolean;
   subjects: Subject[];
 }
 
@@ -46,7 +48,7 @@ export const EXAMS: Exam[] = [
                 "title": "Mathematical Tools - IIT JEE Physics by Best Kota Faculty",
                 "description": "Mohit Tyagi",
                 "firstVideoId": "NAlLWcfQHrA",
-                "notesUrl": "https://drive.google.com/drive/folders/1A_B_C_exampleDriveLink",
+                "notesUrl": "",
                 "durationHours": 12.6
               },
               {
@@ -163,7 +165,7 @@ export const EXAMS: Exam[] = [
           },
           {
             "id": "waves",
-            "title": "Waves, Oscillations % Fluids",
+            "title": "Waves, Oscillations & Fluids",
             "playlists": [
               {
                 "id": "PL_A4M5IAkMaclEO9yS-dyifDyAxIOqmTa",
@@ -376,6 +378,7 @@ export const EXAMS: Exam[] = [
       {
         "id": "maths",
         "title": "Mathematics",
+        "comingSoon": true,
         "categories": [
           {
             "id": "linear-algebra",
@@ -425,10 +428,12 @@ export const EXAMS: Exam[] = [
     "id": "cat",
     "title": "CAT / MBA",
     "description": "Common Admission Test for MBA aspirants.",
+    "comingSoon": true,
     "subjects": [
       {
         "id": "quants",
         "title": "Quantitative Aptitude",
+        "comingSoon": true,
         "categories": [
           {
             "id": "vedic-maths",
@@ -529,6 +534,7 @@ export const EXAMS: Exam[] = [
       {
         "id": "maths",
         "title": "Mathematics",
+        "comingSoon": true,
         "categories": []
       },
       {

@@ -43,8 +43,8 @@ const Footer = () => {
           </Grid>
           <Grid size={{ xs: 12, md: 4 }}>
             <Stack direction="row" spacing={2} sx={{ justifyContent: { xs: 'center', md: 'flex-end' } }}>
-              <IconButton href="https://github.com/shrey457/Vikramshila" target="_blank" color="inherit"><GitHub /></IconButton>
-              <IconButton href="https://discord.gg/7UNxfm7PqP" target="_blank" color="inherit"><DiscordIcon /></IconButton>
+              <IconButton href="https://github.com/shrey457/Vikramshila" target="_blank" rel="noopener noreferrer" aria-label="Vikramshila on GitHub" color="inherit"><GitHub /></IconButton>
+              <IconButton href="https://discord.gg/7UNxfm7PqP" target="_blank" rel="noopener noreferrer" aria-label="Vikramshila on Discord" color="inherit"><DiscordIcon /></IconButton>
             </Stack>
           </Grid>
         </Grid>

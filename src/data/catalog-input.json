@@ -14,7 +14,7 @@
             "playlists": [
               {
                 "id": "PL_A4M5IAkMaev6ovGTwhfLLidWzCveoHZ",
-                "notesUrl": "https://drive.google.com/drive/folders/1A_B_C_exampleDriveLink"
+                "notesUrl": ""
               },
               {
                 "id": "https://youtube.com/playlist?list=PL_A4M5IAkMadyoou3Fl2jR0pG3X1Wi6xA&si=GZlXn4dbE6JBfcWG",
@@ -82,7 +82,7 @@
 
           {
             "id": "waves",
-            "title": "Waves, Oscillations % Fluids",
+            "title": "Waves, Oscillations & Fluids",
             "playlists": [
 
               {
@@ -205,6 +205,7 @@
       {
         "id": "maths",
         "title": "Mathematics",
+        "comingSoon": true,
         "categories": [
           {
             "id": "linear-algebra",
@@ -248,10 +249,12 @@
     "id": "cat",
     "title": "CAT / MBA",
     "description": "Common Admission Test for MBA aspirants.",
+    "comingSoon": true,
     "subjects": [
       {
         "id": "quants",
         "title": "Quantitative Aptitude",
+        "comingSoon": true,
         "categories": [
           {
             "id": "vedic-maths",
@@ -346,6 +349,7 @@
       {
         "id": "maths",
         "title": "Mathematics",
+        "comingSoon": true,
         "categories": []
       },
       {

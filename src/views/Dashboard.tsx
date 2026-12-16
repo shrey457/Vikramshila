@@ -33,7 +33,7 @@ import { useStore } from '../store/useStore';
 import { useNavigate } from 'react-router-dom';
 import { getPlaylistId, fetchPlaylist } from '../utils/youtube';
 import { EXAMS } from '../data/catalog';
-import { getExamShortName, getPlaylistDurationHours } from '../utils/helpers';
+import { getExamShortName, getPlaylistDurationHours, isValidYouTubeId, sanitizeHttpUrl } from '../utils/helpers';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -99,19 +99,22 @@ const Dashboard = () => {
     setLoading(true);
     try {
       const data = await fetchPlaylist(playlistId);
+      const existing = useStore.getState().enrolledCourses.find(c => c.playlistId === data.id);
       useStore.getState().enrollCourse({
         playlistId: data.id,
-        title: data.title,
+        title: existing?.title || data.title,
         description: data.description || `by ${data.uploader}`,
         thumbnail: data.thumbnail,
         videos: data.videos,
-        exam: selectedExam || undefined,
-        subject: subjectLabel || undefined,
+        exam: selectedExam || existing?.exam || undefined,
+        subject: subjectLabel || existing?.subject || undefined,
+        notesUrl: existing?.notesUrl,
       });
       handleClose();
       setSuccess('Playlist added successfully!');
-    } catch (err: any) {
-      setError(err.message || 'Failed to fetch playlist. Try another URL or try again later.');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Failed to fetch playlist. Try another URL or try again later.';
+      setError(msg);
     } finally {
       setLoading(false);
     }
@@ -188,6 +191,9 @@ const Dashboard = () => {
               {EXAMS.map(exam => (
                 <MenuItem key={exam.id} value={exam.id}>{exam.title}</MenuItem>
               ))}
+              {enrolledCourses.some(c => c.exam === '__other__') && (
+                <MenuItem value="__other__">Other / Custom</MenuItem>
+              )}
             </Select>
           </FormControl>
 
@@ -230,7 +236,7 @@ const Dashboard = () => {
             sx={{ 
               textAlign: 'center', 
               py: 15, 
-              bgcolor: 'rgba(255,255,255,0.02)', 
+              bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)', 
               borderRadius: 6, 
               border: '1px dashed', 
               borderColor: 'divider',
@@ -272,6 +278,7 @@ const Dashboard = () => {
           {filteredCourses.map((course, index) => {
             const completedCount = progress[course.playlistId]?.length || 0;
             const progressVal = course.videos.length > 0 ? (completedCount / course.videos.length) * 100 : 0;
+            const safeNotesUrl = sanitizeHttpUrl(course.notesUrl);
 
             return (
               <Grid key={course.playlistId} size={{ xs: 12, sm: 6, md: 4, xl: 3 }}>
@@ -294,19 +301,20 @@ const Dashboard = () => {
                     }} 
                     elevation={0}
                   >
-                    {course.videos.length > 0 && (
-                      <Box sx={{ position: 'relative', width: '100%', pt: '56.25%', borderBottom: 1, borderColor: 'divider', overflow: 'hidden' }}>
+                    {course.videos.length > 0 && isValidYouTubeId(course.videos[0].id) && (
+                      <Box sx={{ position: 'relative', width: '100%', pt: '56.25%', borderBottom: 1, borderColor: 'divider', overflow: 'hidden', bgcolor: 'action.hover' }}>
                         <Box 
                           component="img" 
-                          src={`https://i.ytimg.com/vi/${course.videos[0].id}/maxresdefault.jpg`}
-                          onError={(e: any) => { e.target.src = `https://i.ytimg.com/vi/${course.videos[0].id}/hqdefault.jpg`; }}
+                          alt={course.title}
+                          src={`https://i.ytimg.com/vi/${course.videos[0].id}/hqdefault.jpg`}
+                          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = `https://i.ytimg.com/vi/${course.videos[0].id}/mqdefault.jpg`; }}
                           sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} 
                         />
                       </Box>
                     )}
                     <CardContent sx={{ flexGrow: 1, p: 2.5 }}>
                       {(course.exam || course.subject) && (
-                        <Stack direction="row" spacing={0.75} sx={{ mb: 1, flexWrap: 'wrap', gap: 0.5 }}>
+                        <Stack direction="row" useFlexGap sx={{ mb: 1, flexWrap: 'wrap', gap: 0.75 }}>
                           {course.exam && (
                             <Chip
                               label={getExamShortName(course.exam)}
@@ -388,12 +396,13 @@ const Dashboard = () => {
                       >
                         Continue
                       </Button>
-                      {course.notesUrl && (
+                      {safeNotesUrl && (
                         <Tooltip title="Download Handwritten Notes">
                           <IconButton
-                            href={course.notesUrl}
+                            href={safeNotesUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label="Download Handwritten Notes"
                             sx={{
                               bgcolor: 'rgba(16, 185, 129, 0.05)',
                               color: 'success.main',
@@ -409,18 +418,21 @@ const Dashboard = () => {
                           </IconButton>
                         </Tooltip>
                       )}
-                      <IconButton 
-                        onClick={() => unenrollCourse(course.playlistId)}
-                        sx={{ 
-                          bgcolor: 'rgba(211, 47, 47, 0.05)', 
-                          color: 'error.main',
-                          '&:hover': { bgcolor: 'error.main', color: 'white' },
-                          borderRadius: 3,
-                          width: 44
-                        }}
-                      >
-                        <Delete fontSize="small" />
-                      </IconButton>
+                      <Tooltip title="Remove Course">
+                        <IconButton 
+                          onClick={() => unenrollCourse(course.playlistId)}
+                          aria-label={`Remove ${course.title}`}
+                          sx={{ 
+                            bgcolor: 'rgba(211, 47, 47, 0.05)', 
+                            color: 'error.main',
+                            '&:hover': { bgcolor: 'error.main', color: 'white' },
+                            borderRadius: 3,
+                            width: 44
+                          }}
+                        >
+                          <Delete fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
                     </Stack>
                   </Card>
                 </Fade>
@@ -605,34 +617,41 @@ const Dashboard = () => {
         fullWidth 
         slotProps={{ paper: { sx: { borderRadius: 5, p: 1 } } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, pb: 1 }}>Rename Course</DialogTitle>
-        <DialogContent>
-          <TextField
-            fullWidth
-            value={renameTitle}
-            onChange={e => setRenameTitle(e.target.value)}
-            variant="outlined"
-            size="small"
-            sx={{ mt: 1 }}
-            slotProps={{ input: { sx: { borderRadius: 2 } } }}
-          />
-        </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setOpenRename(false)} sx={{ borderRadius: 2 }}>Cancel</Button>
-          <Button 
-            variant="contained" 
-            onClick={() => { 
-              if (renameTitle.trim()) {
-                useStore.getState().renameCourse(renamePlaylistId, renameTitle.trim());
-                setOpenRename(false);
-              }
-            }}
-            sx={{ borderRadius: 2 }}
-            disableElevation
-          >
-            Save
-          </Button>
-        </DialogActions>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (renameTitle.trim()) {
+              useStore.getState().renameCourse(renamePlaylistId, renameTitle.trim());
+              setOpenRename(false);
+            }
+          }}
+        >
+          <DialogTitle sx={{ fontWeight: 800, pb: 1 }}>Rename Course</DialogTitle>
+          <DialogContent>
+            <TextField
+              autoFocus
+              fullWidth
+              value={renameTitle}
+              onChange={e => setRenameTitle(e.target.value)}
+              variant="outlined"
+              size="small"
+              sx={{ mt: 1 }}
+              slotProps={{ input: { sx: { borderRadius: 2 } } }}
+            />
+          </DialogContent>
+          <DialogActions sx={{ px: 3, pb: 2 }}>
+            <Button type="button" onClick={() => setOpenRename(false)} sx={{ borderRadius: 2 }}>Cancel</Button>
+            <Button 
+              type="submit"
+              variant="contained" 
+              disabled={!renameTitle.trim()}
+              sx={{ borderRadius: 2 }}
+              disableElevation
+            >
+              Save
+            </Button>
+          </DialogActions>
+        </form>
       </Dialog>
 
       <Snackbar 

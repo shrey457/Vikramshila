@@ -13,33 +13,40 @@ import {
   CardActionArea,
   LinearProgress,
   Tooltip,
+  Snackbar,
+  Alert,
 } from '@mui/material';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { EXAMS } from '../data/catalog';
+import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { EXAMS, type Playlist } from '../data/catalog';
 import { useStore } from '../store/useStore';
-import { PlayArrow, BookmarkAdd, BookmarkRemove, ArrowBack, School, Description } from '@mui/icons-material';
+import { PlayArrow, BookmarkAdd, BookmarkRemove, ArrowBack, School, Description, Schedule } from '@mui/icons-material';
 import { fetchPlaylist } from '../utils/youtube';
-import { getPlaylistDurationHours } from '../utils/helpers';
+import { getPlaylistDurationHours, getSubjectPlaylistCount, isExamComingSoon, isSubjectComingSoon, isValidYouTubeId, sanitizeHttpUrl } from '../utils/helpers';
 
 const ExamDetail = () => {
   const { examId } = useParams();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const exam = EXAMS.find((e) => e.id === examId);
   
   const { enrollCourse, unenrollCourse, isEnrolled, preferredExam, setPreferredExam, enrolledCourses, progress } = useStore();
-  const [selectedSubjectId, setSelectedSubjectId] = useState<string | null>(null);
+  const selectedSubjectId = searchParams.get('subject');
   const [loadingPlaylists, setLoadingPlaylists] = useState<Record<string, boolean>>({});
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
-    if (examId && preferredExam !== examId) {
-      setPreferredExam(examId);
+    if (exam && preferredExam !== exam.id) {
+      setPreferredExam(exam.id);
     }
-  }, [examId, preferredExam, setPreferredExam]);
+  }, [exam, preferredExam, setPreferredExam]);
 
-  // Reset selected subject when navigating between exams
-  useEffect(() => {
-    setSelectedSubjectId(null);
-  }, [examId]);
+  const setSelectedSubjectId = (subjectId: string | null) => {
+    if (subjectId) {
+      setSearchParams({ subject: subjectId });
+    } else {
+      setSearchParams({});
+    }
+  };
 
   if (!exam) {
     return (
@@ -50,35 +57,23 @@ const ExamDetail = () => {
     );
   }
 
-  const handleEnroll = async (playlist: any, subjectTitle: string) => {
-    try {
-      const data = await fetchPlaylist(playlist.id);
-      enrollCourse({
-        playlistId: data.id,
-        title: data.title,
-        description: data.description || playlist.description,
-        thumbnail: data.thumbnail,
-        videos: data.videos,
-        exam: exam.id,
-        subject: subjectTitle,
-        notesUrl: playlist.notesUrl
-      });
-    } catch (e) {
-      // Fallback if scraping fails for catalog items
-      enrollCourse({
-        playlistId: playlist.id,
-        title: playlist.title,
-        description: playlist.description,
-        videos: [],
-        exam: exam.id,
-        subject: subjectTitle,
-        notesUrl: playlist.notesUrl
-      });
-    }
+  const handleEnroll = async (playlist: Playlist, subjectTitle: string) => {
+    const data = await fetchPlaylist(playlist.id);
+    enrollCourse({
+      playlistId: data.id,
+      title: data.title || playlist.title,
+      description: data.description || playlist.description,
+      thumbnail: data.thumbnail,
+      videos: data.videos,
+      exam: exam.id,
+      subject: subjectTitle,
+      notesUrl: sanitizeHttpUrl(playlist.notesUrl),
+    });
   };
 
-  const handleWatchNow = async (playlist: any, subjectTitle: string) => {
-    if (isEnrolled(playlist.id)) {
+  const handleWatchNow = async (playlist: Playlist, subjectTitle: string) => {
+    const existing = enrolledCourses.find(c => c.playlistId === playlist.id);
+    if (existing && existing.videos.length > 0) {
       navigate(`/course/${playlist.id}`);
       return;
     }
@@ -87,14 +82,15 @@ const ExamDetail = () => {
     try {
       await handleEnroll(playlist, subjectTitle);
       navigate(`/course/${playlist.id}`);
-    } catch (e) {
-      console.error(e);
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Failed to load playlist videos.';
+      setErrorMessage(`Could not load "${playlist.title}": ${msg}`);
     } finally {
       setLoadingPlaylists((prev) => ({ ...prev, [playlist.id]: false }));
     }
   };
 
-  const handleBookmarkToggle = async (playlist: any, subjectTitle: string) => {
+  const handleBookmarkToggle = async (playlist: Playlist, subjectTitle: string) => {
     if (isEnrolled(playlist.id)) {
       unenrollCourse(playlist.id);
       return;
@@ -103,14 +99,16 @@ const ExamDetail = () => {
     setLoadingPlaylists((prev) => ({ ...prev, [playlist.id]: true }));
     try {
       await handleEnroll(playlist, subjectTitle);
-    } catch (e) {
-      console.error(e);
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Failed to load playlist videos.';
+      setErrorMessage(`Could not bookmark "${playlist.title}": ${msg}`);
     } finally {
       setLoadingPlaylists((prev) => ({ ...prev, [playlist.id]: false }));
     }
   };
 
   const selectedSubject = exam.subjects.find(s => s.id === selectedSubjectId);
+  const examComingSoon = isExamComingSoon(exam);
 
   return (
     <Container maxWidth="lg" sx={{ py: 6 }}>
@@ -136,12 +134,32 @@ const ExamDetail = () => {
       {selectedSubjectId === null || !selectedSubject ? (
         /* ─── SUBJECTS LIST VIEW ─── */
         <Box>
+          {examComingSoon && (
+            <Alert
+              severity="info"
+              icon={<Schedule />}
+              sx={{ mb: 4, borderRadius: 3, alignItems: 'center' }}
+              action={
+                <Stack direction="row" spacing={1}>
+                  <Button color="inherit" size="small" onClick={() => navigate('/exam/jee?subject=physics')} sx={{ fontWeight: 700 }}>
+                    JEE Physics
+                  </Button>
+                  <Button color="inherit" size="small" onClick={() => navigate('/dashboard')} sx={{ fontWeight: 700 }}>
+                    Import Playlist
+                  </Button>
+                </Stack>
+              }
+            >
+              Curated playlists for <strong>{exam.title}</strong> are <strong>Coming Soon</strong>. Meanwhile, you can import any custom YouTube playlist in My Courses!
+            </Alert>
+          )}
           <Typography variant="h4" sx={{ fontWeight: 800, mb: 4, borderLeft: 4, borderColor: 'primary.main', pl: 2 }}>
             Subjects
           </Typography>
           <Grid container spacing={4}>
             {exam.subjects.map((subject) => {
-              const totalPlaylists = subject.categories.reduce((acc, cat) => acc + cat.playlists.length, 0);
+              const totalPlaylists = getSubjectPlaylistCount(subject);
+              const subjectComingSoon = isSubjectComingSoon(subject);
 
               return (
                 <Grid key={subject.id} size={{ xs: 12, sm: 6, md: 4 }}>
@@ -153,6 +171,7 @@ const ExamDetail = () => {
                       borderColor: 'divider',
                       bgcolor: 'background.paper',
                       backgroundImage: 'none',
+                      opacity: subjectComingSoon ? 0.85 : 1,
                       transition: 'transform 0.2s, border-color 0.2s, box-shadow 0.2s',
                       '&:hover': {
                         transform: 'translateY(-4px)',
@@ -172,20 +191,29 @@ const ExamDetail = () => {
                           display: 'inline-flex',
                           p: 2.5,
                           borderRadius: 4,
-                          bgcolor: 'rgba(99, 102, 241, 0.05)',
-                          color: 'primary.main',
+                          bgcolor: subjectComingSoon ? 'action.hover' : 'rgba(99, 102, 241, 0.05)',
+                          color: subjectComingSoon ? 'text.secondary' : 'primary.main',
                           border: '1px solid',
-                          borderColor: 'rgba(99, 102, 241, 0.1)'
+                          borderColor: subjectComingSoon ? 'divider' : 'rgba(99, 102, 241, 0.1)'
                         }}
                       >
-                        <School sx={{ fontSize: 40 }} />
+                        {subjectComingSoon ? <Schedule sx={{ fontSize: 40 }} /> : <School sx={{ fontSize: 40 }} />}
                       </Box>
                       <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>
                         {subject.title}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
-                        {totalPlaylists} learning module{totalPlaylists !== 1 ? 's' : ''} available
-                      </Typography>
+                      {subjectComingSoon ? (
+                        <Chip
+                          label="Coming Soon"
+                          size="small"
+                          variant="outlined"
+                          sx={{ fontWeight: 700, fontSize: '0.75rem', borderRadius: 1.5 }}
+                        />
+                      ) : (
+                        <Typography variant="body2" color="text.secondary">
+                          {totalPlaylists} learning module{totalPlaylists !== 1 ? 's' : ''} available
+                        </Typography>
+                      )}
                     </CardActionArea>
                   </Card>
                 </Grid>
@@ -210,11 +238,23 @@ const ExamDetail = () => {
             {selectedSubject.title}
           </Typography>
 
-          {selectedSubject.categories.length === 0 || selectedSubject.categories.every(cat => cat.playlists.length === 0) ? (
-            <Box sx={{ textAlign: 'center', py: 8, border: '1px dashed', borderColor: 'divider', borderRadius: 4 }}>
-              <Typography variant="body1" color="text.secondary">
-                No curated playlists available for this subject yet.
+          {isSubjectComingSoon(selectedSubject) || selectedSubject.categories.length === 0 || selectedSubject.categories.every(cat => cat.playlists.length === 0) ? (
+            <Box sx={{ textAlign: 'center', py: 10, px: 3, border: '1px dashed', borderColor: 'divider', borderRadius: 4, bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)' }}>
+              <Schedule sx={{ fontSize: 52, color: 'primary.main', mb: 2, opacity: 0.85 }} />
+              <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>
+                Coming Soon
               </Typography>
+              <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 480, mx: 'auto', mb: 3 }}>
+                Curated {selectedSubject.title} courses for {exam.title} are on the way. You can import any public YouTube playlist into My Courses right now!
+              </Typography>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'center' }}>
+                <Button variant="outlined" onClick={() => setSelectedSubjectId(null)} sx={{ borderRadius: 3 }}>
+                  Back to Subjects
+                </Button>
+                <Button variant="contained" disableElevation onClick={() => navigate('/dashboard')} sx={{ borderRadius: 3 }}>
+                  Import Custom Playlist
+                </Button>
+              </Stack>
             </Box>
           ) : (
             selectedSubject.categories.map((category) => {
@@ -238,6 +278,8 @@ const ExamDetail = () => {
                   <Grid container spacing={4}>
                     {category.playlists.map((playlist) => {
                       const enrolled = isEnrolled(playlist.id);
+                      const safeNotesUrl = sanitizeHttpUrl(playlist.notesUrl);
+                      const safeThumbUrl = sanitizeHttpUrl(playlist.thumbnail);
 
                       return (
                         <Grid key={playlist.id} size={{ xs: 12, sm: 6, md: 4 }}>
@@ -259,18 +301,20 @@ const ExamDetail = () => {
                             elevation={0}
                           >
                             {/* Playlist Thumbnail */}
-                            <Box sx={{ position: 'relative', width: '100%', pt: '56.25%', borderBottom: 1, borderColor: 'divider', overflow: 'hidden' }}>
-                              {playlist.firstVideoId ? (
+                            <Box sx={{ position: 'relative', width: '100%', pt: '56.25%', borderBottom: 1, borderColor: 'divider', overflow: 'hidden', bgcolor: 'action.hover' }}>
+                              {isValidYouTubeId(playlist.firstVideoId) ? (
                                 <Box
                                   component="img"
-                                  src={`https://i.ytimg.com/vi/${playlist.firstVideoId}/maxresdefault.jpg`}
-                                  onError={(e: any) => { e.target.src = `https://i.ytimg.com/vi/${playlist.firstVideoId}/hqdefault.jpg`; }}
+                                  alt={playlist.title}
+                                  src={`https://i.ytimg.com/vi/${playlist.firstVideoId}/hqdefault.jpg`}
+                                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = `https://i.ytimg.com/vi/${playlist.firstVideoId}/mqdefault.jpg`; }}
                                   sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                                 />
-                              ) : playlist.thumbnail ? (
+                              ) : safeThumbUrl ? (
                                 <Box
                                   component="img"
-                                  src={playlist.thumbnail}
+                                  alt={playlist.title}
+                                  src={safeThumbUrl}
                                   sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                                 />
                               ) : (
@@ -284,7 +328,7 @@ const ExamDetail = () => {
                             </Box>
 
                             <CardContent sx={{ flexGrow: 1, p: 2.5 }}>
-                              <Stack direction="row" spacing={0.75} sx={{ mb: 1.5, flexWrap: 'wrap', gap: 0.5 }}>
+                              <Stack direction="row" useFlexGap sx={{ mb: 1.5, flexWrap: 'wrap', gap: 0.75 }}>
                                 <Chip
                                   label={exam.title}
                                   size="small"
@@ -391,12 +435,13 @@ const ExamDetail = () => {
                                   : (enrolled ? 'Continue' : 'Watch Now')
                                 }
                               </Button>
-                              {playlist.notesUrl && (
+                              {safeNotesUrl && (
                                 <Tooltip title="Download Handwritten Notes">
                                   <IconButton
-                                    href={playlist.notesUrl}
+                                    href={safeNotesUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    aria-label="Download Handwritten Notes"
                                     sx={{
                                       bgcolor: 'rgba(16, 185, 129, 0.05)',
                                       color: 'success.main',
@@ -412,22 +457,25 @@ const ExamDetail = () => {
                                   </IconButton>
                                 </Tooltip>
                               )}
-                              <IconButton
-                                onClick={() => handleBookmarkToggle(playlist, selectedSubject.title)}
-                                disabled={loadingPlaylists[playlist.id]}
-                                sx={{
-                                  bgcolor: enrolled ? 'rgba(211, 47, 47, 0.05)' : 'rgba(99, 102, 241, 0.05)',
-                                  color: enrolled ? 'error.main' : 'primary.main',
-                                  '&:hover': {
-                                    bgcolor: enrolled ? 'error.main' : 'primary.main',
-                                    color: 'white'
-                                  },
-                                  borderRadius: 3,
-                                  width: 44
-                                }}
-                              >
-                                {enrolled ? <BookmarkRemove fontSize="small" /> : <BookmarkAdd fontSize="small" />}
-                              </IconButton>
+                              <Tooltip title={enrolled ? 'Remove from My Courses' : 'Bookmark to My Courses'}>
+                                <IconButton
+                                  onClick={() => handleBookmarkToggle(playlist, selectedSubject.title)}
+                                  disabled={loadingPlaylists[playlist.id]}
+                                  aria-label={enrolled ? 'Remove from My Courses' : 'Bookmark to My Courses'}
+                                  sx={{
+                                    bgcolor: enrolled ? 'rgba(211, 47, 47, 0.05)' : 'rgba(99, 102, 241, 0.05)',
+                                    color: enrolled ? 'error.main' : 'primary.main',
+                                    '&:hover': {
+                                      bgcolor: enrolled ? 'error.main' : 'primary.main',
+                                      color: 'white'
+                                    },
+                                    borderRadius: 3,
+                                    width: 44
+                                  }}
+                                >
+                                  {enrolled ? <BookmarkRemove fontSize="small" /> : <BookmarkAdd fontSize="small" />}
+                                </IconButton>
+                              </Tooltip>
                             </Stack>
                           </Card>
                         </Grid>
@@ -440,6 +488,16 @@ const ExamDetail = () => {
           )}
         </Box>
       )}
+      <Snackbar
+        open={!!errorMessage}
+        autoHideDuration={6000}
+        onClose={() => setErrorMessage('')}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert onClose={() => setErrorMessage('')} severity="error" sx={{ width: '100%', borderRadius: 3 }}>
+          {errorMessage}
+        </Alert>
+      </Snackbar>
     </Container>
   );
 };

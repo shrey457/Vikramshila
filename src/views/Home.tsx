@@ -8,6 +8,7 @@ import {
   CardContent,
   Stack,
   CardActionArea,
+  Chip,
   useTheme,
 } from '@mui/material';
 import {
@@ -18,6 +19,7 @@ import {
 import { Link, useNavigate } from 'react-router-dom';
 import { EXAMS } from '../data/catalog';
 import { useStore } from '../store/useStore';
+import { getExamPlaylistCount, isExamComingSoon } from '../utils/helpers';
 
 const Home = () => {
   const theme = useTheme();
@@ -75,6 +77,7 @@ const Home = () => {
             size="large"
             href="https://github.com/shrey457/Vikramshila"
             target="_blank"
+            rel="noopener noreferrer"
             sx={{ px: 4, py: 1.5, fontSize: '1.1rem' }}
           >
             View on GitHub
@@ -118,37 +121,52 @@ const Home = () => {
           Kickstart your preparation with our featured curated collections.
         </Typography>
         <Grid container spacing={4}>
-          {EXAMS.map((exam) => (
-            <Grid key={exam.id} size={{ xs: 12, sm: 6, md: 4 }}>
-              <Card 
-                sx={{ 
-                  height: '100%', 
-                  transition: '0.3s', 
-                  '&:hover': { 
-                    transform: 'translateY(-8px)',
-                    borderColor: 'primary.main',
-                    boxShadow: '0 12px 24px rgba(0,0,0,0.1)'
-                  },
-                  border: 1,
-                  borderColor: 'divider',
-                  bgcolor: 'background.paper',
-                  backgroundImage: 'none'
-                }}
-                elevation={0}
-              >
-                <CardActionArea component={Link} to={`/exam/${exam.id}`} sx={{ height: '100%', p: 3 }}>
-                  <CardContent sx={{ p: 0 }}>
-                    <Typography variant="h5" gutterBottom sx={{ fontWeight: 700 }}>
-                      {exam.title}
-                    </Typography>
-                    <Typography variant="body1" color="text.secondary">
-                      {exam.description}
-                    </Typography>
-                  </CardContent>
-                </CardActionArea>
-              </Card>
-            </Grid>
-          ))}
+          {EXAMS.map((exam) => {
+            const comingSoon = isExamComingSoon(exam);
+            const moduleCount = getExamPlaylistCount(exam);
+
+            return (
+              <Grid key={exam.id} size={{ xs: 12, sm: 6, md: 4 }}>
+                <Card 
+                  sx={{ 
+                    height: '100%', 
+                    transition: '0.3s', 
+                    opacity: comingSoon ? 0.85 : 1,
+                    '&:hover': { 
+                      transform: 'translateY(-8px)',
+                      borderColor: 'primary.main',
+                      boxShadow: '0 12px 24px rgba(99,102,241,0.12)'
+                    },
+                    border: 1,
+                    borderColor: 'divider',
+                    bgcolor: 'background.paper',
+                    backgroundImage: 'none'
+                  }}
+                  elevation={0}
+                >
+                  <CardActionArea component={Link} to={`/exam/${exam.id}`} sx={{ height: '100%', p: 3, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start' }}>
+                    <CardContent sx={{ p: 0, width: '100%' }}>
+                      <Stack direction="row" useFlexGap sx={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: 1, mb: 1.5 }}>
+                        <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                          {exam.title}
+                        </Typography>
+                        <Chip
+                          label={comingSoon ? 'Coming Soon' : `${moduleCount} Modules`}
+                          size="small"
+                          color={comingSoon ? 'default' : 'primary'}
+                          variant={comingSoon ? 'outlined' : 'filled'}
+                          sx={{ fontWeight: 700, fontSize: '0.7rem', flexShrink: 0, borderRadius: 1.5 }}
+                        />
+                      </Stack>
+                      <Typography variant="body1" color="text.secondary">
+                        {exam.description}
+                      </Typography>
+                    </CardContent>
+                  </CardActionArea>
+                </Card>
+              </Grid>
+            );
+          })}
         </Grid>
       </Container>
     </Box>
