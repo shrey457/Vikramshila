@@ -3,6 +3,16 @@
     "id": "jee",
     "title": "JEE (Main + Advanced)",
     "description": "Joint Entrance Examination for engineering aspirants in India.",
+    "syllabusLinks": [
+      {
+        "label": "JEE Main Syllabus PDF",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf"
+      },
+      {
+        "label": "JEE Advanced Syllabus PDF",
+        "url": "https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf"
+      }
+    ],
     "subjects": [
       {
         "id": "physics",
@@ -202,47 +212,47 @@
             "playlists": [
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafig81EHnu345hUAHXOhe46",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1wMmWBCfl1d6fZ7s4S7tbcPcSvruh49Lh/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadF2rExT0C-TvtH2vn3dLGR",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1wMmWBCfl1d6fZ7s4S7tbcPcSvruh49Lh/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf5Ga3nQJe-gg-0zXG77YRB",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/18f8g0vCt4dz1m-85VsCGy1pDLhXNpkIn/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeu--QWWngkEI10RKOXf8TF",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1bp4m0Ja1srggQ6S4yW1pZjnHdvCYTwie/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae1vVGOC3Ptr4qXYZOqXvJa",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1YxVnKB9ZRwisF6erUSpx2VnZT709pSov/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacSgRRlEkUB9v-gE1yxw_rG",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1bpYrtdVhKFMcG5fjrhN_RSDkTa3-w4E2/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeLzehBWWVD_EZL7EuaVP-X",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1fGdGyeLcqQLl_xERvOv-AqHgXWcWHzlD/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaex9aIhynPtk3ZO-xO_G2kJ",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1shE3MvQrI_yn3iGB4VJ3_J3wNwR6p5cv/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafsNaawDfrQl6EhgdEiWVD6",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1shE3MvQrI_yn3iGB4VJ3_J3wNwR6p5cv/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf-WePkSulK_zt0yfQUrZgE",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1j7is__Co-i0LQgoAWI95_su21i68WG5t/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacrV8SEYwiGbrl6grKEISNc",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1gNXskiuxnHXQmeLUdQZuDDWmILt8KagE/view"
               }
             ]
           },
@@ -252,19 +262,19 @@
             "playlists": [
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafhPkzpa16mbUDqD8d7bBhL",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/19Jam1aiMbYfXhHCAQoAvWS3-83ZCez9M/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafsM4VwfCbZ8Oa4i_96R09n",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1GPxVoQw_t8j6IDkx5KjAjwWqY9rdNhT4/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaerL1K-p5sRRdzjNrqn72Rg",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/10DGrbJD7ij1w4xAiV5eUM6LogwKQECj8/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacqcUtkJPTPXSrvNm_5NK-v",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/16aQDFqVyeYOEB_DhJL5hZGzkk6OdrMdc/view"
               }
             ]
           },
@@ -274,23 +284,23 @@
             "playlists": [
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf3M7rSq9M4NmLACdYuCQ_7",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/19Cyp5OLbeSZJmDGShCt-9eA6cyA6Yvn1/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadiR6WFaUTQegpdKUJRD90D",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1z3HUMgIYYw7gIr39Y7TWo-amGfbCsyi3/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeT3qAAgcvUXiKnM044FO44",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1ddK6AiXZ76v_p4Ij5r2_fPQKqql4RDMg/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae6_gCoLFltXl3bmtZmOvjQ",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1ddK6AiXZ76v_p4Ij5r2_fPQKqql4RDMg/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeaLAU22ViTSvk3T7AWxnT_",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1ddK6AiXZ76v_p4Ij5r2_fPQKqql4RDMg/view"
               }
             ]
           },
@@ -300,43 +310,43 @@
             "playlists": [
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMad5zB0Dh6gUw1eYK8dN7hP7",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1G2K8GMyCmVUOcFwui8WdFZ2CDiFKaZz7/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaexM2nxZt512ESPt83EshJq",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1-XhsIVaBp7VEbW4azGaEDlZSd9eNyYYZ/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMads1bsxLYBoJOLA3bWsY7mK",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1jKskRik2mIU3IOCwFXXfT373vmBJpuv9/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafj2vfy6rQHtTzgA_TnJsZ_",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1BPq0d2P45ZLlL9G2ieHDS5bCAuA1ECSn/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeewzwCJPpL65y1HV0VAiC4",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1qaAYldm9niA0oTOd6tgz_aOhU_awJAf2/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacK_BU3vfAcCOuOJtQOHNfI",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1f7f3scatsrPSGHxq9UNllKAVwUwtB5cF/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacK7OyqPwHe0rvG4KqxFIum",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1uDcqHTA41-0dVHXRvWcVllVU2NOCHdHD/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafGD8xJhm9IioyF_norREYN",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1ecwpSdW2__TDQK_3SNDC6OnRDpme1xXA/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf8TqINqRXRlWeuFgl6fBgf",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1Li6akscmA2VKy86OQubT9vAjF91EJmvf/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeukUFW7G-KjoL-K2T3B3Mg",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1cGXuufJSWV58SkrMSYY7cbyGZmUcQL51/view"
               }
             ]
           },
@@ -346,7 +356,7 @@
             "playlists": [
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafmea0RnicbuLD6Ly2EIr0X",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1kxe0UmhFDtg90wX3OPdnD32toqzqU3xj/view"
               }
             ]
           },
@@ -360,7 +370,7 @@
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacsfE8rJJu5YRDrW19YbbAx",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/19QVQ7RlwsnNZnisni-8Ui6kKa7QtuyCa/view"
               }
             ]
           }
@@ -376,51 +386,51 @@
             "playlists": [
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaccW6F0AgKT-mmrlAQksYCu",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/11982weZHuiJryWfTEndutYTnfxzwal1Y/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafCoVdcacbzrXlRy76fOTwJ",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/14HeNTQMeW_QNVaaZRvSfO1LLzSdL7ijH/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf71_7enQvAZ41ZdIKAFxf5",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1AvpToYB3FPeRVdYg5j5JjKyTUu8qA9VH/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaedwEboOyFHzyLrpVALNl_2",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/16fOmKfDYKt-ncRPVH_FfZIo-uJgOzxar/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadJjUIVhfb3yy8k2OgmmvYK",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/16fOmKfDYKt-ncRPVH_FfZIo-uJgOzxar/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeRvDnG59F_78rB1xnVGll9",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/16fOmKfDYKt-ncRPVH_FfZIo-uJgOzxar/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeghI_80Pllo-oJ_CfWSy59",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/16fOmKfDYKt-ncRPVH_FfZIo-uJgOzxar/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacYFXvzpLSoIlg0E0VZS0SJ",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/11voVmYlJjwGqaqYAawdDs_8KG_yBgv59/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeFN4bIxWXLr-6FTbZqZNeO",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/13rWpXcgFgQ5YPFFm9QuhJ65PPuZNLmCw/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeKHTVfY4er9dviHKS3gUzy",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/14C2HX2uBsqAG6txerVsIu7bqNdxlKbVT/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacfcfyAANNIQOuDqHUI5weL",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/10UiXQppno5rrwMqR82d6HNJjJzLwvx2m/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadkjXXk9EiOUrn1lGbBico_",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1DlOE7QVOD9ZYcEJs7ypS0P-PF9ZNFeN2/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadFwfHLDsGFGynlaFhM7FJP",
@@ -428,7 +438,7 @@
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacJHCXkUt-73k--709WPvVs",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/17eMUVXKf-TZ6peIZOdyE6KCrFaxyNWLY/view"
               }
             ]
           },
@@ -438,15 +448,15 @@
             "playlists": [
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafTWeOy5tK5ZsfjY8BpuxS9",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1-d12FWtQVa-YmpFgdui2G01ur-nwg1S1/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae9ET3gaJB3jMt6DNT5h4Bo",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1MIXDdtR3ZI-Q79c2IESZyfVUvDu1Cmef/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadVClFbenvxsPq7g62AMcCq",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1nFiBv1uL1sbQ3HaB8kgwSHBWEsuXCGvZ"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafrSGEfB92LgHNHcJD02O29",
@@ -454,39 +464,39 @@
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadIk5zPjnR2XgZi2n_7_Qwo",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1yPZIjWzFeWZuNuUSJmOfMS2xOpnsJpjk/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMad_XS2fNetEPTFguJBVrXwd",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1yUt3efP0jXiGZ5P3AJgP7VYf2GbIWGHH/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadgDwH13M1jouR_8PEo24QG",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1yX6tTyTfaewqG0x3z_H8M2RIdt4kdknU/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacBob5iqWgldry3gKHEUipf",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1yKX7EqwXOHkQKraCmEwOafC9XpFcP5ib/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacxIWVbn6uUj1kTpdYo9nOa",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1yXEonYpd_wAdWfugwzL1goaupsH5s_aD/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMac47LLQFY_RA4IHR4CUJl5I",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1pgtMzJHr4aOKOm9xfwGD1FDr6eHAPd8w/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafI3Li4aCyQSa-HX6WMUlak",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/10c7DSka4rxW8vtTOGdiYq3ZA4gC9j3D1/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacB98GRxBk6Fs96_WwbyQdS",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1s-B5pN86jvqcA596516_jE-VtmJ-rFAr/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeB0QwGTmtO7A4afsbxgn8D",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1_LWgVYB36iAkcSKplWfrviNEWFzky9Iw/view"
               }
             ]
           },
@@ -496,63 +506,63 @@
             "playlists": [
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacJANxeuM-FvHD0VvWK-qo8",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1xh2lW28I6bMEsoq8BVlk0tXDFA01IV0C/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMac-tIcsX-GmJB6Jfv5wjVTp",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1xovIJ2NE2CBYmw1ZG09kQxoIq66D32Ol/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf4gciHVigwW3oXX7Oa8lOd",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1y1cjrtI-vH5AwNdu_KwIb9Ku0BynUCqE/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafc2p-SO0X7dPJGHp7kqO22",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1xhRXakHOjJKZkRRiTyU0ZenjPWs7RtnR/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMadwg0cUeLZORu6n-bVjVBBd",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/16iQcJQ7c3UFBWUfXwpHsOcAtexW-FHPP/view"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaeL-Bo1AoVf8C6P1SuhNyyC",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1yhOIfg5hsLEEa590VVR02R1-dWhvviZs"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaextKWMgtkp2liGnkRuL2FO",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1Sx2TkZoO76-c0aZwd-qexOUZ6IqX8gbq"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMacAn57fO31MAFV0S0AU6iCi",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1Sx2TkZoO76-c0aZwd-qexOUZ6IqX8gbq"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae4Xd0YMGWEOLH0L6VgSuX5",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1Sx2TkZoO76-c0aZwd-qexOUZ6IqX8gbq"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafuBktuLJWiMbqqqONuY6Ti",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1Sx2TkZoO76-c0aZwd-qexOUZ6IqX8gbq"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafcoPui8OSj7I1NcanYLOZG",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1Sx2TkZoO76-c0aZwd-qexOUZ6IqX8gbq"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMaf1p-a4Sr47inlPd6HHDb60",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1Sx2TkZoO76-c0aZwd-qexOUZ6IqX8gbq"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafYSOfKgyE8Wl_uWzR2M_FU",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1Sx2TkZoO76-c0aZwd-qexOUZ6IqX8gbq"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMafkw_Mr6VzCzK2RQZindA3H",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/drive/folders/1Sx2TkZoO76-c0aZwd-qexOUZ6IqX8gbq"
               },
               {
                 "id": "https://www.youtube.com/playlist?list=PL_A4M5IAkMae9BWZoNV9PZSGhv7uSIgvH",
-                "notesUrl": ""
+                "notesUrl": "https://drive.google.com/file/d/1_HlwDt6CS0XOplCGSEuj2QbdHBqWyF67/view"
               }
             ]
           }
@@ -586,18 +596,30 @@
     "id": "cat",
     "title": "CAT / MBA",
     "description": "Common Admission Test for MBA aspirants.",
-    "comingSoon": true,
     "subjects": [
       {
         "id": "quants",
         "title": "Quantitative Aptitude",
-        "comingSoon": true,
         "categories": [
           {
-            "id": "vedic-maths",
-            "title": "Vedic Mathematics",
+            "id": "core-quant",
+            "title": "Core Playlists",
             "playlists": [
-              "PLVLoWQFkZbhVeoqYRKydLyXanZQdQXjCv"
+              {
+                "id": "https://www.youtube.com/playlist?list=PLG4bwc5fquzgfMh4YFDnv7fttM0RIKiUQ",
+                "channel": "Rodha",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLG4bwc5fquziUvO3dlzG0MW9vqi3epud4",
+                "channel": "Rodha",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLG4bwc5fquzio-ijSv5E5ijVMXe64ardb",
+                "channel": "Rodha",
+                "notesUrl": ""
+              }
             ]
           }
         ]
@@ -605,12 +627,36 @@
       {
         "id": "varc",
         "title": "Verbal Ability & RC",
-        "categories": []
+        "categories": [
+          {
+            "id": "core-varc",
+            "title": "Core Playlists",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLG4bwc5fquzh1Hd1IoVhXlsY45QRZHgw2",
+                "channel": "Rodha",
+                "notesUrl": ""
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "dilr",
         "title": "Data Interpretation & LR",
-        "categories": []
+        "categories": [
+          {
+            "id": "core-dilr",
+            "title": "Core Playlists",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLG4bwc5fquzhDp8eqRym2Ma1ut10YF0Ea",
+                "channel": "Rodha",
+                "notesUrl": ""
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -644,27 +690,580 @@
   {
     "id": "gate",
     "title": "GATE",
-    "description": "Graduate Aptitude Test in Engineering.",
+    "description": "Graduate Aptitude Test in Engineering across major engineering and science domains.",
     "subjects": [
       {
         "id": "cse",
-        "title": "Computer Science",
-        "categories": []
+        "title": "Computer Science & IT (CS)",
+        "syllabusUrl": "https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/CS_2026_Syllabus.pdf",
+        "categories": [
+          {
+            "id": "general-aptitude",
+            "title": "General Aptitude",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxE43Au1FGRQvwHTr7NbgDCS",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "eng-discrete-maths",
+            "title": "Engineering & Discrete Mathematics",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxEYmhzVBW7nBdftFZ4xmiF1",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfKV1QmzQNtzMuIH7mq5qb62",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIJRl8mo2Rv1MpdvmVD0YyI",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfLoKyzF_dwxAQf8lIi6VC54",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfLRq3tu-g_hvkHDcorrtcBK",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "digital-logic",
+            "title": "Digital Logic",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxEErKQZ7xFxat8oh4OepU34",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "coa",
+            "title": "Computer Organization & Architecture",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxFmGrQz1QougtRO2bFcKeZ8",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "pdsa",
+            "title": "Programming, Data Structures & Algorithms",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxG-IqARhc23jYTDMYt7yvZP",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxFCQVvjMrrjcY3XrcMm2GHy",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "toc",
+            "title": "Theory of Computation",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxGvebewU4z2CZYo-8nB93E7",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "compiler-design",
+            "title": "Compiler Design",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxGCgQEpXPlP80EMo0kgsJCo",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "operating-systems",
+            "title": "Operating Systems",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxEGlPPsvshTRh35Vv-Eg_4b",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "dbms",
+            "title": "Databases (DBMS)",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxGcz7nZaxGxxmbJrcgDXhFk",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "computer-networks",
+            "title": "Computer Networks",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxHT-TxTy3U1slr5RaBJGaLd",
+                "notesUrl": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "da",
+        "title": "Data Science & AI (DA)",
+        "categories": [
+          {
+            "id": "general-aptitude",
+            "title": "General Aptitude",
+            "playlists": []
+          },
+          {
+            "id": "prob-stats",
+            "title": "Probability & Statistics",
+            "playlists": []
+          },
+          {
+            "id": "linear-algebra",
+            "title": "Linear Algebra",
+            "playlists": []
+          },
+          {
+            "id": "calculus-optimization",
+            "title": "Calculus & Optimization",
+            "playlists": []
+          },
+          {
+            "id": "pdsa",
+            "title": "Programming, Data Structures & Algorithms",
+            "playlists": []
+          },
+          {
+            "id": "db-warehousing",
+            "title": "Database Management & Warehousing",
+            "playlists": []
+          },
+          {
+            "id": "machine-learning",
+            "title": "Machine Learning",
+            "playlists": []
+          },
+          {
+            "id": "artificial-intelligence",
+            "title": "Artificial Intelligence",
+            "playlists": []
+          }
+        ]
       },
       {
         "id": "ece",
-        "title": "Electronics & Communication",
-        "categories": []
+        "title": "Electronics & Communication (EC)",
+        "syllabusUrl": "https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/EC_2026_Syllabus.pdf",
+        "categories": [
+          {
+            "id": "general-aptitude",
+            "title": "General Aptitude",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLC36xJgs4dxE43Au1FGRQvwHTr7NbgDCS",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "eng-maths",
+            "title": "Engineering Mathematics",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfKV1QmzQNtzMuIH7mq5qb62",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIJRl8mo2Rv1MpdvmVD0YyI",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfLoKyzF_dwxAQf8lIi6VC54",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIuZVt20v-eNZBfFLENrM1F",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIA2i8wrtF1H7UvGb0nGy5B",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfLRq3tu-g_hvkHDcorrtcBK",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "networks-signals",
+            "title": "Networks, Signals & Systems",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLgF7lRh8Xb_X6vMQiT9hy4OGGRASX0hXc",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLs5_Rtf2P2r6aPi0qUlmTPzKOoQaW0b1c",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "electronic-devices",
+            "title": "Electronic Devices",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLgF7lRh8Xb_XJq1egPnthWBuGzhpW4MXf",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "analog-circuits",
+            "title": "Analog Circuits",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLgF7lRh8Xb_VB-fujc7uO2JmbpKJjrB0p",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLs5_Rtf2P2r5cXAEvj5N2-ZRPYLpHDEvb",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "digital-circuits",
+            "title": "Digital Circuits",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLgF7lRh8Xb_XojzpOqAA7nExd4vsJqDcv",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "control-systems",
+            "title": "Control Systems",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLs5_Rtf2P2r5OUVGhL-ZjxcVk70E0J_SP",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "communications",
+            "title": "Communications",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLgF7lRh8Xb_X4Ag4s8Ou_okuaSMjgb1jj",
+                "notesUrl": ""
+              },
+              {
+                "id": "https://www.youtube.com/playlist?list=PLs5_Rtf2P2r5VTd_qql5OiIIsRcBxYdyk",
+                "notesUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "electromagnetics",
+            "title": "Electromagnetics",
+            "playlists": [
+              {
+                "id": "https://www.youtube.com/playlist?list=PLgF7lRh8Xb_X2wDsV0pldkWCv6ZdA5Tgv",
+                "notesUrl": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ee",
+        "title": "Electrical Engineering (EE)",
+        "categories": [
+          {
+            "id": "general-aptitude",
+            "title": "General Aptitude",
+            "playlists": []
+          },
+          {
+            "id": "eng-maths",
+            "title": "Engineering Mathematics",
+            "playlists": []
+          },
+          {
+            "id": "electric-circuits",
+            "title": "Electric Circuits",
+            "playlists": []
+          },
+          {
+            "id": "em-fields",
+            "title": "Electromagnetic Fields",
+            "playlists": []
+          },
+          {
+            "id": "signals-systems",
+            "title": "Signals & Systems",
+            "playlists": []
+          },
+          {
+            "id": "electrical-machines",
+            "title": "Electrical Machines",
+            "playlists": []
+          },
+          {
+            "id": "power-systems",
+            "title": "Power Systems",
+            "playlists": []
+          },
+          {
+            "id": "control-systems",
+            "title": "Control Systems",
+            "playlists": []
+          },
+          {
+            "id": "measurements",
+            "title": "Electrical & Electronic Measurements",
+            "playlists": []
+          },
+          {
+            "id": "analog-digital",
+            "title": "Analog & Digital Electronics",
+            "playlists": []
+          },
+          {
+            "id": "power-electronics",
+            "title": "Power Electronics",
+            "playlists": []
+          }
+        ]
       },
       {
         "id": "mech",
-        "title": "Mechanical Engineering",
-        "categories": []
+        "title": "Mechanical Engineering (ME)",
+        "categories": [
+          {
+            "id": "general-aptitude",
+            "title": "General Aptitude",
+            "playlists": []
+          },
+          {
+            "id": "eng-maths",
+            "title": "Engineering Mathematics",
+            "playlists": []
+          },
+          {
+            "id": "applied-mechanics-design",
+            "title": "Applied Mechanics & Design",
+            "playlists": []
+          },
+          {
+            "id": "fluid-thermal",
+            "title": "Fluid Mechanics & Thermal Sciences",
+            "playlists": []
+          },
+          {
+            "id": "manufacturing-industrial",
+            "title": "Manufacturing & Industrial Engineering",
+            "playlists": []
+          }
+        ]
       },
       {
         "id": "civil",
-        "title": "Civil Engineering",
-        "categories": []
+        "title": "Civil Engineering (CE)",
+        "categories": [
+          {
+            "id": "general-aptitude",
+            "title": "General Aptitude",
+            "playlists": []
+          },
+          {
+            "id": "eng-maths",
+            "title": "Engineering Mathematics",
+            "playlists": []
+          },
+          {
+            "id": "structural",
+            "title": "Structural Engineering",
+            "playlists": []
+          },
+          {
+            "id": "geotechnical",
+            "title": "Geotechnical Engineering",
+            "playlists": []
+          },
+          {
+            "id": "water-resources",
+            "title": "Water Resources Engineering",
+            "playlists": []
+          },
+          {
+            "id": "environmental",
+            "title": "Environmental Engineering",
+            "playlists": []
+          },
+          {
+            "id": "transportation",
+            "title": "Transportation Engineering",
+            "playlists": []
+          },
+          {
+            "id": "geomatics",
+            "title": "Geomatics Engineering",
+            "playlists": []
+          }
+        ]
+      },
+      {
+        "id": "in",
+        "title": "Instrumentation Engineering (IN)",
+        "categories": [
+          {
+            "id": "general-aptitude",
+            "title": "General Aptitude",
+            "playlists": []
+          },
+          {
+            "id": "eng-maths",
+            "title": "Engineering Mathematics",
+            "playlists": []
+          },
+          {
+            "id": "electrical-circuits",
+            "title": "Electricity, Magnetism & Circuits",
+            "playlists": []
+          },
+          {
+            "id": "signals-comms",
+            "title": "Signals, Systems & Communications",
+            "playlists": []
+          },
+          {
+            "id": "analog-digital",
+            "title": "Analog & Digital Electronics",
+            "playlists": []
+          },
+          {
+            "id": "control-systems",
+            "title": "Control Systems",
+            "playlists": []
+          },
+          {
+            "id": "sensors-industrial",
+            "title": "Measurements, Sensors & Industrial Instrumentation",
+            "playlists": []
+          },
+          {
+            "id": "optical",
+            "title": "Optical Instrumentation",
+            "playlists": []
+          }
+        ]
+      },
+      {
+        "id": "ch",
+        "title": "Chemical Engineering (CH)",
+        "categories": [
+          {
+            "id": "general-aptitude",
+            "title": "General Aptitude",
+            "playlists": []
+          },
+          {
+            "id": "eng-maths",
+            "title": "Engineering Mathematics",
+            "playlists": []
+          },
+          {
+            "id": "thermodynamics",
+            "title": "Process Calculations & Thermodynamics",
+            "playlists": []
+          },
+          {
+            "id": "fluid-mech-ops",
+            "title": "Fluid Mechanics & Mechanical Operations",
+            "playlists": []
+          },
+          {
+            "id": "heat-mass-transfer",
+            "title": "Heat & Mass Transfer",
+            "playlists": []
+          },
+          {
+            "id": "reaction-eng",
+            "title": "Chemical Reaction Engineering",
+            "playlists": []
+          },
+          {
+            "id": "process-control",
+            "title": "Instrumentation & Process Control",
+            "playlists": []
+          },
+          {
+            "id": "plant-design-tech",
+            "title": "Plant Design, Economics & Chemical Technology",
+            "playlists": []
+          }
+        ]
+      },
+      {
+        "id": "bt",
+        "title": "Biotechnology (BT)",
+        "categories": [
+          {
+            "id": "general-aptitude",
+            "title": "General Aptitude",
+            "playlists": []
+          },
+          {
+            "id": "eng-maths",
+            "title": "Engineering Mathematics",
+            "playlists": []
+          },
+          {
+            "id": "biochem-micro",
+            "title": "Biochemistry & Microbiology",
+            "playlists": []
+          },
+          {
+            "id": "cell-molecular",
+            "title": "Cell & Molecular Biology",
+            "playlists": []
+          },
+          {
+            "id": "genetics-immunology",
+            "title": "Genetics & Immunology",
+            "playlists": []
+          },
+          {
+            "id": "rdna-bioinformatics",
+            "title": "Recombinant DNA & Bioinformatics",
+            "playlists": []
+          },
+          {
+            "id": "bioprocess-eng",
+            "title": "Bioprocess Engineering",
+            "playlists": []
+          }
+        ]
       }
     ]
   },

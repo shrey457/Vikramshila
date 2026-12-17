@@ -17,11 +17,86 @@ import {
   Alert,
 } from '@mui/material';
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { EXAMS, type Playlist } from '../data/catalog';
+import { EXAMS, type Playlist, type SyllabusLink } from '../data/catalog';
 import { useStore } from '../store/useStore';
-import { PlayArrow, BookmarkAdd, BookmarkRemove, ArrowBack, School, Description, Schedule } from '@mui/icons-material';
+import {
+  PlayArrow,
+  BookmarkAdd,
+  BookmarkRemove,
+  ArrowBack,
+  School,
+  Description,
+  OpenInNew,
+  Schedule,
+  Bolt,
+  Science,
+  Functions,
+  Calculate,
+  MenuBook,
+  Insights,
+  Biotech,
+  Code,
+  Memory,
+  Build,
+  Architecture,
+  Public,
+  Gavel,
+  AccountBalance,
+  Psychology,
+  ElectricalServices,
+  Sensors,
+  Factory,
+} from '@mui/icons-material';
 import { fetchPlaylist } from '../utils/youtube';
-import { getPlaylistDurationHours, getSubjectPlaylistCount, isExamComingSoon, isSubjectComingSoon, isValidYouTubeId, sanitizeHttpUrl } from '../utils/helpers';
+import { getExamChannels, getPlaylistDurationHours, getSubjectChannels, getSubjectPlaylistCount, isExamComingSoon, isSubjectComingSoon, isValidYouTubeId, sanitizeHttpUrl } from '../utils/helpers';
+import { usePageSeo } from '../utils/seo';
+
+const getSubjectIcon = (subjectId: string) => {
+  const iconProps = { sx: { fontSize: 40 } };
+  switch (subjectId) {
+    case 'physics':
+      return <Bolt {...iconProps} />;
+    case 'chemistry':
+      return <Science {...iconProps} />;
+    case 'maths':
+      return <Functions {...iconProps} />;
+    case 'quants':
+      return <Calculate {...iconProps} />;
+    case 'varc':
+    case 'english':
+      return <MenuBook {...iconProps} />;
+    case 'dilr':
+      return <Insights {...iconProps} />;
+    case 'biology':
+      return <Biotech {...iconProps} />;
+    case 'cse':
+      return <Code {...iconProps} />;
+    case 'da':
+      return <Psychology {...iconProps} />;
+    case 'ece':
+      return <Memory {...iconProps} />;
+    case 'ee':
+      return <ElectricalServices {...iconProps} />;
+    case 'mech':
+      return <Build {...iconProps} />;
+    case 'civil':
+      return <Architecture {...iconProps} />;
+    case 'in':
+      return <Sensors {...iconProps} />;
+    case 'ch':
+      return <Factory {...iconProps} />;
+    case 'bt':
+      return <Biotech {...iconProps} />;
+    case 'gs1':
+      return <Public {...iconProps} />;
+    case 'gs2':
+      return <Gavel {...iconProps} />;
+    case 'gs3':
+      return <AccountBalance {...iconProps} />;
+    default:
+      return <School {...iconProps} />;
+  }
+};
 
 const ExamDetail = () => {
   const { examId } = useParams();
@@ -31,6 +106,7 @@ const ExamDetail = () => {
   
   const { enrollCourse, unenrollCourse, isEnrolled, preferredExam, setPreferredExam, enrolledCourses, progress } = useStore();
   const selectedSubjectId = searchParams.get('subject');
+  const channelParam = searchParams.get('channel');
   const [loadingPlaylists, setLoadingPlaylists] = useState<Record<string, boolean>>({});
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -41,12 +117,84 @@ const ExamDetail = () => {
   }, [exam, preferredExam, setPreferredExam]);
 
   const setSelectedSubjectId = (subjectId: string | null) => {
+    const next = new URLSearchParams(searchParams);
     if (subjectId) {
-      setSearchParams({ subject: subjectId });
+      next.set('subject', subjectId);
     } else {
-      setSearchParams({});
+      next.delete('subject');
     }
+    setSearchParams(next);
   };
+
+  const setSelectedChannel = (channel: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (channel) {
+      next.set('channel', channel);
+    } else {
+      next.set('channel', 'all');
+    }
+    setSearchParams(next);
+  };
+
+  const selectedSubject = exam?.subjects.find(s => s.id === selectedSubjectId);
+
+  const collectSafeSyllabusLinks = (
+    primary?: { syllabusUrl?: string; syllabusLinks?: SyllabusLink[] },
+    fallback?: { syllabusUrl?: string; syllabusLinks?: SyllabusLink[] }
+  ): SyllabusLink[] => {
+    const rawLinks: SyllabusLink[] = [];
+    const source = primary?.syllabusLinks?.length || primary?.syllabusUrl ? primary : fallback;
+    if (!source) return rawLinks;
+    if (source.syllabusLinks) {
+      for (const item of source.syllabusLinks) {
+        const safeUrl = sanitizeHttpUrl(item.url);
+        if (safeUrl) rawLinks.push({ label: item.label, url: safeUrl });
+      }
+    }
+    const singleSafeUrl = sanitizeHttpUrl(source.syllabusUrl);
+    if (singleSafeUrl && !rawLinks.some((item) => item.url === singleSafeUrl)) {
+      rawLinks.push({ label: 'Official Syllabus PDF', url: singleSafeUrl });
+    }
+    return rawLinks;
+  };
+
+  const examSyllabusLinks = collectSafeSyllabusLinks(exam);
+  const subjectSyllabusLinks = selectedSubject
+    ? collectSafeSyllabusLinks(selectedSubject, exam)
+    : [];
+
+  const renderSyllabusButtons = (links: SyllabusLink[]) => {
+    if (links.length === 0) return null;
+    return (
+      <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1 }}>
+        {links.map((item) => (
+          <Button
+            key={item.url}
+            variant="outlined"
+            color="primary"
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            startIcon={<Description />}
+            endIcon={<OpenInNew sx={{ fontSize: 16 }} />}
+            sx={{ borderRadius: 2.5, fontWeight: 700, whiteSpace: 'nowrap' }}
+          >
+            {item.label}
+          </Button>
+        ))}
+      </Stack>
+    );
+  };
+
+  usePageSeo({
+    title: exam
+      ? `${selectedSubject ? `${selectedSubject.title} - ` : ''}${exam.title} Courses | Vikramshila`
+      : 'Exam Not Found | Vikramshila',
+    description: exam
+      ? `${exam.title}: ${exam.description} Explore structured, distraction-free YouTube playlists and track your progress on Vikramshila.`
+      : 'The requested exam module could not be found on Vikramshila.',
+    path: exam ? `/exam/${exam.id}` : '/',
+  });
 
   if (!exam) {
     return (
@@ -107,28 +255,63 @@ const ExamDetail = () => {
     }
   };
 
-  const selectedSubject = exam.subjects.find(s => s.id === selectedSubjectId);
   const examComingSoon = isExamComingSoon(exam);
+  const examChannels = getExamChannels(exam);
+  const subjectChannels = selectedSubject ? getSubjectChannels(selectedSubject) : [];
+  const availableChannels = selectedSubject ? subjectChannels : examChannels;
+  const defaultChannel = availableChannels[0] || '';
+  const activeChannel =
+    channelParam === 'all'
+      ? ''
+      : channelParam && availableChannels.includes(channelParam)
+        ? channelParam
+        : defaultChannel;
+
+  const renderChannelSelector = (channels: string[]) => {
+    if (channels.length === 0) return null;
+    return (
+      <Stack direction="row" useFlexGap sx={{ mb: 4, flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
+        <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600, mr: 0.5 }}>
+          Channel:
+        </Typography>
+        {channels.map((channel) => (
+          <Chip
+            key={channel}
+            label={channel}
+            onClick={() => setSelectedChannel(channel)}
+            color={activeChannel === channel ? 'primary' : 'default'}
+            variant={activeChannel === channel ? 'filled' : 'outlined'}
+            sx={{ fontWeight: 600, borderRadius: 2 }}
+          />
+        ))}
+        {channels.length > 1 && (
+          <Chip
+            label="All Channels"
+            onClick={() => setSelectedChannel('')}
+            color={activeChannel === '' ? 'primary' : 'default'}
+            variant={activeChannel === '' ? 'filled' : 'outlined'}
+            sx={{ fontWeight: 600, borderRadius: 2 }}
+          />
+        )}
+      </Stack>
+    );
+  };
 
   return (
     <Container maxWidth="lg" sx={{ py: 6 }}>
       {/* Exam Header */}
-      <Box sx={{ mb: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 2 }}>
-        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-          <Typography variant="h3" gutterBottom sx={{ fontWeight: 800 }}>
-            {exam.title}
-          </Typography>
-          <Typography variant="h6" color="text.secondary" sx={{ maxWidth: 800, fontWeight: 400 }}>
-            {exam.description}
-          </Typography>
-        </Box>
-        <Button
-          variant="outlined"
-          onClick={() => navigate('/select-exam')}
-          sx={{ borderRadius: 3, fontWeight: 700, px: 3, py: 1 }}
-        >
-          Switch Exam
-        </Button>
+      <Box sx={{ mb: 6 }}>
+        <Typography variant="h3" gutterBottom sx={{ fontWeight: 800 }}>
+          {exam.title}
+        </Typography>
+        <Typography variant="h6" color="text.secondary" sx={{ maxWidth: 800, fontWeight: 400 }}>
+          {exam.description}
+        </Typography>
+        {selectedSubjectId === null && examSyllabusLinks.length > 0 && (
+          <Box sx={{ mt: 2 }}>
+            {renderSyllabusButtons(examSyllabusLinks)}
+          </Box>
+        )}
       </Box>
 
       {selectedSubjectId === null || !selectedSubject ? (
@@ -163,12 +346,13 @@ const ExamDetail = () => {
               Curated playlists for <strong>{exam.title}</strong> are <strong>Coming Soon</strong>. Meanwhile, you can import any custom YouTube playlist in My Courses!
             </Alert>
           )}
-          <Typography variant="h4" sx={{ fontWeight: 800, mb: 4, borderLeft: 4, borderColor: 'primary.main', pl: 2 }}>
-            Subjects
+          <Typography variant="h4" sx={{ fontWeight: 800, mb: examChannels.length > 0 ? 2.5 : 4, borderLeft: 4, borderColor: 'primary.main', pl: 2 }}>
+            {exam.id === 'gate' ? 'Domains' : 'Subjects'}
           </Typography>
+          {renderChannelSelector(examChannels)}
           <Grid container spacing={4}>
             {exam.subjects.map((subject) => {
-              const totalPlaylists = getSubjectPlaylistCount(subject);
+              const totalPlaylists = getSubjectPlaylistCount(subject, activeChannel || undefined);
               const subjectComingSoon = isSubjectComingSoon(subject);
 
               return (
@@ -207,18 +391,25 @@ const ExamDetail = () => {
                           borderColor: subjectComingSoon ? 'divider' : 'rgba(99, 102, 241, 0.1)'
                         }}
                       >
-                        {subjectComingSoon ? <Schedule sx={{ fontSize: 40 }} /> : <School sx={{ fontSize: 40 }} />}
+                        {subjectComingSoon ? <Schedule sx={{ fontSize: 40 }} /> : getSubjectIcon(subject.id)}
                       </Box>
                       <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>
                         {subject.title}
                       </Typography>
                       {subjectComingSoon ? (
-                        <Chip
-                          label="Coming Soon"
-                          size="small"
-                          variant="outlined"
-                          sx={{ fontWeight: 700, fontSize: '0.75rem', borderRadius: 1.5 }}
-                        />
+                        <Stack spacing={0.75} sx={{ alignItems: 'center' }}>
+                          <Chip
+                            label="Coming Soon"
+                            size="small"
+                            variant="outlined"
+                            sx={{ fontWeight: 700, fontSize: '0.75rem', borderRadius: 1.5 }}
+                          />
+                          {subject.categories.length > 0 && (
+                            <Typography variant="caption" color="text.secondary">
+                              {subject.categories.length} syllabus subjects planned
+                            </Typography>
+                          )}
+                        </Stack>
                       ) : (
                         <Typography variant="body2" color="text.secondary">
                           {totalPlaylists} learning module{totalPlaylists !== 1 ? 's' : ''} available
@@ -240,26 +431,58 @@ const ExamDetail = () => {
               onClick={() => setSelectedSubjectId(null)}
               sx={{ fontWeight: 700, borderRadius: 2 }}
             >
-              Back to Subjects
+              {exam.id === 'gate' ? 'Back to Domains' : 'Back to Subjects'}
             </Button>
           </Box>
 
-          <Typography variant="h4" sx={{ fontWeight: 800, mb: 4, borderLeft: 4, borderColor: 'primary.main', pl: 2 }}>
-            {selectedSubject.title}
-          </Typography>
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            useFlexGap
+            sx={{
+              justifyContent: 'space-between',
+              alignItems: { xs: 'flex-start', sm: 'center' },
+              gap: 2,
+              mb: subjectChannels.length > 0 ? 2.5 : 4,
+            }}
+          >
+            <Typography variant="h4" sx={{ fontWeight: 800, borderLeft: 4, borderColor: 'primary.main', pl: 2 }}>
+              {selectedSubject.title}
+            </Typography>
+            {renderSyllabusButtons(subjectSyllabusLinks)}
+          </Stack>
+
+          {!isSubjectComingSoon(selectedSubject) && renderChannelSelector(subjectChannels)}
 
           {isSubjectComingSoon(selectedSubject) || selectedSubject.categories.length === 0 || selectedSubject.categories.every(cat => cat.playlists.length === 0) ? (
-            <Box sx={{ textAlign: 'center', py: 10, px: 3, border: '1px dashed', borderColor: 'divider', borderRadius: 4, bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)' }}>
+            <Box sx={{ textAlign: 'center', py: 8, px: 3, border: '1px dashed', borderColor: 'divider', borderRadius: 4, bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)' }}>
               <Schedule sx={{ fontSize: 52, color: 'primary.main', mb: 2, opacity: 0.85 }} />
               <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>
                 Coming Soon
               </Typography>
-              <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 480, mx: 'auto', mb: 3 }}>
+              <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 520, mx: 'auto', mb: 3 }}>
                 Curated {selectedSubject.title} courses for {exam.title} are on the way. You can import any public YouTube playlist into My Courses right now!
               </Typography>
+              {selectedSubject.categories.length > 0 && (
+                <Box sx={{ maxWidth: 720, mx: 'auto', mb: 4 }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', mb: 1.5 }}>
+                    Planned Subjects ({selectedSubject.categories.length})
+                  </Typography>
+                  <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, justifyContent: 'center' }}>
+                    {selectedSubject.categories.map((cat) => (
+                      <Chip
+                        key={cat.id}
+                        label={cat.title}
+                        size="small"
+                        variant="outlined"
+                        sx={{ borderRadius: 2, fontWeight: 600 }}
+                      />
+                    ))}
+                  </Stack>
+                </Box>
+              )}
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'center' }}>
                 <Button variant="outlined" onClick={() => setSelectedSubjectId(null)} sx={{ borderRadius: 3 }}>
-                  Back to Subjects
+                  {exam.id === 'gate' ? 'Back to Domains' : 'Back to Subjects'}
                 </Button>
                 <Button variant="contained" disableElevation onClick={() => navigate('/dashboard')} sx={{ borderRadius: 3 }}>
                   Import Custom Playlist
@@ -268,7 +491,10 @@ const ExamDetail = () => {
             </Box>
           ) : (
             selectedSubject.categories.map((category) => {
-              if (category.playlists.length === 0) return null;
+              const filteredPlaylists = activeChannel
+                ? category.playlists.filter(p => p.channel === activeChannel)
+                : category.playlists;
+              if (filteredPlaylists.length === 0) return null;
 
               return (
                 <Box key={category.id} sx={{ mb: 6 }}>
@@ -286,7 +512,7 @@ const ExamDetail = () => {
                     {category.title}
                   </Typography>
                   <Grid container spacing={4}>
-                    {category.playlists.map((playlist) => {
+                    {filteredPlaylists.map((playlist) => {
                       const enrolled = isEnrolled(playlist.id);
                       const safeNotesUrl = sanitizeHttpUrl(playlist.notesUrl);
                       const safeThumbUrl = sanitizeHttpUrl(playlist.thumbnail);
@@ -367,6 +593,21 @@ const ExamDetail = () => {
                                     '& .MuiChip-label': { px: 1 }
                                   }}
                                 />
+                                {playlist.channel && (
+                                  <Chip
+                                    label={playlist.channel}
+                                    size="small"
+                                    color="secondary"
+                                    variant="outlined"
+                                    sx={{
+                                      height: 20,
+                                      fontSize: '0.65rem',
+                                      fontWeight: 700,
+                                      borderRadius: 1,
+                                      '& .MuiChip-label': { px: 1 }
+                                    }}
+                                  />
+                                )}
                               </Stack>
                               
                               <Typography

@@ -34,9 +34,16 @@ import { useNavigate } from 'react-router-dom';
 import { getPlaylistId, fetchPlaylist } from '../utils/youtube';
 import { EXAMS } from '../data/catalog';
 import { getExamShortName, getPlaylistDurationHours, isValidYouTubeId, sanitizeHttpUrl } from '../utils/helpers';
+import { usePageSeo } from '../utils/seo';
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  usePageSeo({
+    title: 'My Courses & Playlist Importer | Vikramshila',
+    description:
+      'Track your lecture completion, manage enrolled playlists, and import any public YouTube playlist into Vikramshila.',
+    path: '/dashboard',
+  });
   const { enrolledCourses, unenrollCourse, progress } = useStore();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0); // 0=exam, 1=subject, 2=url

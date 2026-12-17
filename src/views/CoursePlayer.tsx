@@ -28,6 +28,7 @@ import {
 } from '@mui/material';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getExamShortName, isValidYouTubeId, sanitizeHttpUrl } from '../utils/helpers';
+import { usePageSeo } from '../utils/seo';
 import { fetchPlaylist } from '../utils/youtube';
 import {
   ArrowBack,
@@ -231,6 +232,14 @@ const CoursePlayer = () => {
 
   const refetchError = refetchErrorState && refetchErrorState.playlistId === playlistId ? refetchErrorState.message : '';
   const refetching = Boolean(course && course.videos.length === 0 && playlistId && !refetchError);
+
+  usePageSeo({
+    title: course ? `${course.title} | Vikramshila` : 'Course Player | Vikramshila',
+    description: course
+      ? `Watch ${course.title} distraction-free with progress tracking and timestamped notes on Vikramshila.`
+      : 'Distraction-free YouTube course player on Vikramshila.',
+    path: playlistId ? `/course/${playlistId}` : '/dashboard',
+  });
 
   // Recover legacy courses enrolled with 0 videos
   useEffect(() => {

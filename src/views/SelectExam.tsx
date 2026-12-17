@@ -13,10 +13,18 @@ import { useNavigate } from 'react-router-dom';
 import { EXAMS } from '../data/catalog';
 import { useStore } from '../store/useStore';
 import { getExamPlaylistCount, isExamComingSoon } from '../utils/helpers';
+import { usePageSeo } from '../utils/seo';
 
 const SelectExam = () => {
   const navigate = useNavigate();
   const setPreferredExam = useStore(state => state.setPreferredExam);
+
+  usePageSeo({
+    title: 'Choose Your Exam | Vikramshila',
+    description:
+      'Select your target exam — JEE (Main + Advanced) or CAT / MBA — to access curated, distraction-free YouTube lecture playlists.',
+    path: '/select-exam',
+  });
 
   const handleSelectExam = (examId: string) => {
     setPreferredExam(examId);

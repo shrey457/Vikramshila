@@ -82,15 +82,61 @@ When running locally, the Vite config defaults `base` to `/Vikramshila/` (matchi
 1. Import the repository in Vercel and deploy with the default Vite preset (`npm run build`, output directory `dist`).
 2. `vercel.json` rewrites non-API routes to `/index.html`, and `api/playlist.js` handles `/api/playlist?id=...` server-side directly against YouTube without relying on third-party CORS proxies.
 
-## Updating the Curated Catalog
+## Adding Playlists to a Subject
 
-Edit `src/data/catalog-input.json` and run:
+Curated courses live in `src/data/catalog.ts`, which can be generated automatically from `src/data/catalog-input.json` (recommended) or edited directly.
+
+### Option 1: Using `catalog-input.json` (Recommended)
+
+1. Open `src/data/catalog-input.json` and find the exam and subject (for example, `"id": "jee"` -> `"id": "maths"`).
+2. If the subject (or its parent exam) has `"comingSoon": true`, remove that property so it becomes active in the UI.
+3. Add or update categories inside `"categories"`, and list each YouTube playlist either as an object with optional notes or as a plain URL/ID string:
+
+```json
+{
+  "id": "maths",
+  "title": "Mathematics",
+  "categories": [
+    {
+      "id": "calculus",
+      "title": "Calculus",
+      "playlists": [
+        {
+          "id": "https://www.youtube.com/playlist?list=PL...",
+          "channel": "Channel Name",
+          "notesUrl": "https://drive.google.com/..."
+        },
+        "PLAnotherPlaylistIdHere"
+      ]
+    }
+  ]
+}
+```
+
+4. Run the catalog generator to fetch playlist titles, first video thumbnails, and total durations:
 
 ```bash
 npm run generate-catalog
 ```
 
-This fetches playlist titles, first video IDs, and durations from YouTube and writes the updated `src/data/catalog.ts`.
+5. Run `npm run build` to verify there are no TypeScript or build errors, then commit/push `src/data/catalog-input.json` and the generated `src/data/catalog.ts`.
+
+### Option 2: Editing `src/data/catalog.ts` Directly
+
+If you do not want to run the generator script (for instance, when editing directly on GitHub), update the subject in `src/data/catalog.ts` by removing `"comingSoon": true` and adding playlist entries in this shape:
+
+```ts
+{
+  id: "PL...",
+  title: "Playlist Title",
+  description: "Channel or Instructor Name",
+  firstVideoId: "11CharVideoId", // optional, used for the card thumbnail
+  notesUrl: "https://...",      // optional, adds a Handwritten Notes button
+  durationHours: 12.5           // optional, displayed on the course card
+}
+```
+
+Any exam or subject with `"comingSoon": true` or zero playlists automatically shows **Coming Soon** in the UI.
 
 ## License
 

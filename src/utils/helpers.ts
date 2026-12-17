@@ -1,8 +1,34 @@
 import { EXAMS, type Exam, type Subject } from '../data/catalog';
 
-export const getSubjectPlaylistCount = (subject: Subject): number => {
+export const getSubjectChannels = (subject: Subject): string[] => {
+  if (subject.comingSoon) return [];
+  const channels = new Set<string>();
+  for (const cat of subject.categories) {
+    for (const pl of cat.playlists) {
+      if (pl.channel) channels.add(pl.channel);
+    }
+  }
+  return Array.from(channels);
+};
+
+export const getExamChannels = (exam: Exam): string[] => {
+  if (exam.comingSoon) return [];
+  const channels = new Set<string>();
+  for (const sub of exam.subjects) {
+    for (const ch of getSubjectChannels(sub)) {
+      channels.add(ch);
+    }
+  }
+  return Array.from(channels);
+};
+
+export const getSubjectPlaylistCount = (subject: Subject, channel?: string): number => {
   if (subject.comingSoon) return 0;
-  return subject.categories.reduce((acc, cat) => acc + cat.playlists.length, 0);
+  return subject.categories.reduce(
+    (acc, cat) =>
+      acc + (channel ? cat.playlists.filter((p) => p.channel === channel).length : cat.playlists.length),
+    0
+  );
 };
 
 export const isSubjectComingSoon = (subject: Subject): boolean =>

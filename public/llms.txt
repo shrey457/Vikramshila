@@ -1,0 +1,23 @@
+# Vikramshila
+
+> Vikramshila is a free, distraction-free YouTube course platform for Indian competitive exams (JEE Main + Advanced, GATE CS & ECE, and CAT / MBA), with local progress tracking and timestamped notes.
+
+## Canonical URL
+https://shrey457.github.io/Vikramshila/
+
+## Key Features
+- Distraction-free YouTube course player (no algorithm recommendations or comment distractions)
+- Curated, structured exam playlists with total course duration and handwritten notes links
+- Per-video completion progress tracking stored privately in browser `localStorage` (no account required)
+- Timestamped notes per video with click-to-seek and `.txt` export
+- Import any public YouTube playlist by URL and organize by exam and subject
+
+## Curated Exam Modules
+- [JEE (Main + Advanced)](https://shrey457.github.io/Vikramshila/exam/jee): 113 curated playlists across Physics (38 playlists), Mathematics (33 playlists), and Chemistry (42 playlists across Physical, Inorganic, and Organic Chemistry).
+- [CAT / MBA](https://shrey457.github.io/Vikramshila/exam/cat): 5 curated core playlists from Rodha covering Quantitative Aptitude, Geometry, Permutations/Combinations & Probability, LRDI, and Reading Comprehension (VARC), with channel filtering.
+- [GATE](https://shrey457.github.io/Vikramshila/exam/gate): 32 curated playlists active across Computer Science & IT (CS, 15 playlists) and Electronics & Communication (ECE, 17 playlists across General Aptitude, Engineering Mathematics, Networks/Signals, EDC, Analog, Digital, Control Systems, Communications, and EMFT), plus 7 planned engineering/science domains (DA, EE, ME, CE, IN, CH, BT).
+- [Exam Selector](https://shrey457.github.io/Vikramshila/select-exam): Choose target exam (JEE, GATE, CAT active; NEET, UPSC, and Class 11/12 Boards marked Coming Soon).
+- [My Courses Dashboard](https://shrey457.github.io/Vikramshila/dashboard): Manage enrolled courses, track progress, and import custom YouTube playlists.
+
+## Source Code
+- GitHub Repository: https://github.com/shrey457/Vikramshila

@@ -3,9 +3,133 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vikramshila | YouTube Course Platform</title>
+    <title>Vikramshila | Free YouTube Course Platform for JEE &amp; CAT</title>
+    <meta
+      name="description"
+      content="Vikramshila turns YouTube playlists into structured, distraction-free courses for JEE (Physics, Maths, Chemistry) and CAT (Quant, VARC, DILR by Rodha) with progress tracking and timestamped notes."
+    />
+    <meta
+      name="keywords"
+      content="Vikramshila, YouTube course platform, JEE free lectures, Mohit Tyagi Physics Chemistry Maths, CAT preparation Rodha, distraction-free YouTube playlist tracker, competitive exam study hub"
+    />
+    <meta name="author" content="Vikramshila" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://shrey457.github.io/Vikramshila/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vikramshila" />
+    <meta property="og:title" content="Vikramshila | Free YouTube Course Platform for JEE &amp; CAT" />
+    <meta
+      property="og:description"
+      content="Organize YouTube lectures into structured courses with completion tracking, timestamped notes, and curated JEE &amp; CAT modules — free and private in your browser."
+    />
+    <meta property="og:url" content="https://shrey457.github.io/Vikramshila/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Vikramshila | Free YouTube Course Platform for JEE &amp; CAT" />
+    <meta
+      name="twitter:description"
+      content="Distraction-free YouTube course platform for JEE and CAT with progress tracking and timestamped notes."
+    />
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+
+    <!-- Structured Data for Search Engines & AI Search -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Vikramshila",
+            "url": "https://shrey457.github.io/Vikramshila/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            },
+            "description": "Vikramshila transforms YouTube playlists into structured, distraction-free courses with video completion tracking, timestamped notes, and curated JEE and CAT exam modules.",
+            "featureList": [
+              "Distraction-free YouTube course player",
+              "Per-video completion progress tracking",
+              "Timestamped notes with click-to-seek and text export",
+              "Curated JEE Physics, Mathematics, and Chemistry playlists",
+              "Curated CAT Quant, VARC, and DILR playlists from Rodha",
+              "Custom YouTube playlist import stored locally in browser"
+            ],
+            "sameAs": [
+              "https://github.com/shrey457/Vikramshila"
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "name": "Curated Competitive Exam Courses on Vikramshila",
+            "itemListElement": [
+              {
+                "@type": "Course",
+                "position": 1,
+                "name": "JEE (Main + Advanced) Complete Physics, Mathematics & Chemistry",
+                "description": "113 structured YouTube lecture playlists covering Mechanics, Thermodynamics, Electrodynamics, Optics, Algebra, Calculus, Coordinate Geometry, Physical, Inorganic, and Organic Chemistry.",
+                "url": "https://shrey457.github.io/Vikramshila/exam/jee",
+                "provider": {
+                  "@type": "Organization",
+                  "name": "Vikramshila"
+                },
+                "isAccessibleForFree": true
+              },
+              {
+                "@type": "Course",
+                "position": 2,
+                "name": "CAT / MBA Core Preparation (Rodha)",
+                "description": "Structured CAT preparation playlists from Rodha covering Quantitative Aptitude, Geometry, Permutations & Probability, LRDI, and Reading Comprehension (VARC).",
+                "url": "https://shrey457.github.io/Vikramshila/exam/cat",
+                "provider": {
+                  "@type": "Organization",
+                  "name": "Vikramshila"
+                },
+                "isAccessibleForFree": true
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Vikramshila?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vikramshila is a free, open-source web app that turns YouTube playlists into structured courses with completion tracking, timestamped notes, and curated modules for competitive exams like JEE and CAT without YouTube feed distractions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Vikramshila require an account or login?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Vikramshila is completely free and stores all your enrolled courses, video completion progress, and notes locally in your browser via localStorage."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which exams and playlists are available on Vikramshila?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vikramshila currently includes 113 curated playlists for JEE (Physics, Mathematics, and Chemistry) and 5 core playlists from Rodha for CAT / MBA (Quant, VARC, and DILR), plus support for importing any public YouTube playlist."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <script>
       // Restore SPA route redirected by public/404.html on GitHub Pages
       (function (l) {
@@ -20,9 +144,25 @@
         }
       }(window.location));
     </script>
+    <script type="module" src="/src/main.tsx"></script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <noscript>
+      <main style="max-width: 760px; margin: 2rem auto; padding: 1rem; font-family: system-ui, sans-serif; line-height: 1.6;">
+        <h1>Vikramshila — Free YouTube Course Platform for Competitive Exams</h1>
+        <p>
+          Organize YouTube lectures into structured, distraction-free courses. Track video completion,
+          take timestamped notes, and prepare for JEE (Main + Advanced) and CAT / MBA with curated playlists.
+        </p>
+        <h2>Curated Exam Modules</h2>
+        <ul>
+          <li><strong>JEE (Main + Advanced):</strong> Physics, Mathematics, and Chemistry playlists with handwritten notes links.</li>
+          <li><strong>CAT / MBA:</strong> Quantitative Aptitude, VARC, and DILR core playlists by Rodha.</li>
+          <li><strong>Custom Playlists:</strong> Import any public YouTube playlist directly in your browser.</li>
+        </ul>
+        <p>Enable JavaScript in your browser to launch the interactive course player.</p>
+      </main>
+    </noscript>
   </body>
 </html>

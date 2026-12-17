@@ -20,9 +20,16 @@ import { Link } from 'react-router-dom';
 import { EXAMS } from '../data/catalog';
 import { useStore } from '../store/useStore';
 import { getExamPlaylistCount, isExamComingSoon } from '../utils/helpers';
+import { usePageSeo } from '../utils/seo';
 
 const Home = () => {
   const theme = useTheme();
+  usePageSeo({
+    title: 'Vikramshila | Free YouTube Course Platform for JEE & CAT',
+    description:
+      'Vikramshila turns YouTube playlists into structured, distraction-free courses for JEE (Physics, Maths, Chemistry) and CAT (Quant, VARC, DILR by Rodha) with progress tracking and timestamped notes.',
+    path: '/',
+  });
   const preferredExam = useStore(state => state.preferredExam);
   const validPreferredExam = preferredExam && EXAMS.some(e => e.id === preferredExam) ? preferredExam : null;
   const startTarget = validPreferredExam ? `/exam/${validPreferredExam}` : '/select-exam';
