@@ -4,6 +4,8 @@
 
 I built Vikramshila to turn YouTube playlists into structured courses you can actually finish without getting pulled into sidebar recommendations. You get a clean embedded player, per-video completion tracking, timestamped notes, a curated starter catalog, and custom playlist importing. Everything stays in your browser with no account or database to deal with.
 
+![Vikramshila course player showing a JEE Physics playlist, completion tracking, and Course Content sidebar](docs/player.jpg)
+
 ## What It Does
 
 * **Distraction-free player:** Watches inside an embedded YouTube player with playlist navigation, completion checkboxes, and controls to reorder or remove videos.
