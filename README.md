@@ -1,50 +1,53 @@
 # Vikramshila
 
-Vikramshila turns YouTube playlists into structured, trackable courses. It provides a distraction-free player with per-video completion tracking, timestamped notes, curated exam modules, and custom playlist importing stored locally in your browser.
+*(Formerly **Pojiverse**. I renamed the project to Vikramshila, so if you came looking for Pojiverse, this is the exact same project.)*
 
-## Features
+I built Vikramshila to turn YouTube playlists into structured courses you can actually finish without getting pulled into sidebar recommendations. You get a clean embedded player, per-video completion tracking, timestamped notes, a curated starter catalog, and custom playlist importing. Everything stays in your browser with no account or database to deal with.
 
-- **Distraction-free player:** Embedded YouTube player with playlist navigation, completion tracking, and video reordering or removal.
-- **Timestamped notes:** Save, edit, jump to timestamps, and export notes as `.txt` files per video.
-- **Local persistence:** Enrolled courses, progress, theme preference, and notes are stored in `localStorage` via Zustand with no account or database required.
-- **Curated catalog:** Pre-configured JEE Physics playlists with handwritten notes links (additional subjects and exams are marked as Coming Soon).
-- **Custom playlist import:** Import any public YouTube playlist by URL or playlist ID, organized by exam and subject.
+## What It Does
+
+* **Distraction-free player:** Watches inside an embedded YouTube player with playlist navigation, completion checkboxes, and controls to reorder or remove videos.
+* **Timestamped notes:** Save and edit notes tied to exact video timestamps, jump back to any spot with one click, and export a video's notes as a `.txt` file.
+* **No backend or login needed:** I store enrolled courses, progress, theme preference, and notes in `localStorage` via Zustand so your data stays on your device.
+* **Curated catalog:** Comes pre-loaded with JEE Physics playlists and handwritten notes links. Other subjects and exams are marked as Coming Soon for now.
+* **Custom playlist import:** Paste any public YouTube playlist URL or playlist ID and organize it under an exam and subject.
 
 ## Tech Stack
 
-- React 19, TypeScript, Vite
-- Material UI (`@mui/material`, `@mui/icons-material`)
-- React Router 7
-- Zustand (with `persist` middleware)
-- `react-youtube`
+* React 19, TypeScript, Vite
+* Material UI (`@mui/material`, `@mui/icons-material`)
+* React Router 7
+* Zustand (with `persist` middleware)
+* `react-youtube`
 
-## Local Development
+## A Few Things I Did Under the Hood
 
-### Prerequisites
+* I wired `vite.config.ts` to switch `base` automatically (`/` on Vercel when `VERCEL` is set, `/Vikramshila/` everywhere else) and passed `import.meta.env.BASE_URL` into `BrowserRouter` in `App.tsx`, so the same codebase deploys cleanly to both Vercel and GitHub Pages.
+* I added a `api/playlist.js` serverless endpoint for Vercel that hits YouTube directly at `/api/playlist?id=...`, so playlist imports don't have to rely on shaky third-party CORS proxies when hosted there. On the client side, `src/utils/youtube.ts` handles fetching across API, Invidious, scraper, and Piped options.
+* I wrote `scripts/generate-catalog.cjs` so I wouldn't have to manually look up titles, first video thumbnails, and durations every time I wanted to add playlists.
 
-- Node.js 20+ (Node 22 recommended)
-- npm
+## Run It Locally
 
-### Setup
+You'll need **Node.js 20+** (Node 22 recommended) and **npm**.
 
 ```bash
-git clone https://github.com/shrey457/Vikramshila.git
+git clone [https://github.com/shrey457/Vikramshila.git](https://github.com/shrey457/Vikramshila.git)
 cd Vikramshila
 npm ci
 npm run dev
 ```
 
-When running locally, the Vite config defaults `base` to `/Vikramshila/` (matching GitHub Pages), so open the local URL printed in the terminal (e.g., `http://localhost:5173/Vikramshila/`).
+Because `vite.config.ts` defaults `base` to `/Vikramshila/` (to match GitHub Pages), open the exact URL Vite prints in your terminal (usually `http://localhost:5173/Vikramshila/`).
 
-### Available Scripts
+### Scripts
 
-| Command | Description |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Type-check (`tsc -b`) and build production assets into `dist/` |
-| `npm run preview` | Serve the production `dist/` build locally |
-| `npm run lint` | Run ESLint across the project |
-| `npm run generate-catalog` | Regenerate `src/data/catalog.ts` from `src/data/catalog-input.json` |
+| `npm run dev` | Starts the Vite dev server |
+| `npm run build` | Type-checks (`tsc -b`) and builds production files into `dist/` |
+| `npm run preview` | Serves the `dist/` build locally |
+| `npm run lint` | Runs ESLint across the repo |
+| `npm run generate-catalog` | Rebuilds `src/data/catalog.ts` from `src/data/catalog-input.json` |
 
 ## Project Structure
 
@@ -69,28 +72,26 @@ When running locally, the Vite config defaults `base` to `/Vikramshila/` (matchi
 
 ## Deployment
 
-`vite.config.ts` sets `base` automatically based on the target environment (`/` when `VERCEL` is set, `/Vikramshila/` otherwise), and `App.tsx` passes `import.meta.env.BASE_URL` to `BrowserRouter`.
-
 ### GitHub Pages
 
-1. Push the repository to the `main` branch.
-2. In your GitHub repository, open **Settings > Pages > Build and deployment** and set **Source** to **GitHub Actions**.
-3. `.github/workflows/deploy.yml` builds `dist/` and deploys it to GitHub Pages, with `public/404.html` and `index.html` handling client-side route refreshes.
+1. Push to the `main` branch.
+2. Open **Settings > Pages > Build and deployment** in your repo and set **Source** to **GitHub Actions**.
+3. `.github/workflows/deploy.yml` builds `dist/` and deploys it. `public/404.html` and `index.html` handle client-side route refreshes.
 
 ### Vercel
 
-1. Import the repository in Vercel and deploy with the default Vite preset (`npm run build`, output directory `dist`).
-2. `vercel.json` rewrites non-API routes to `/index.html`, and `api/playlist.js` handles `/api/playlist?id=...` server-side directly against YouTube without relying on third-party CORS proxies.
+1. Import the repo in Vercel and stick with the default Vite preset (`npm run build`, output directory `dist`).
+2. `vercel.json` rewrites non-API routes to `/index.html`, while `api/playlist.js` handles `/api/playlist?id=...` server-side.
 
 ## Adding Playlists to a Subject
 
-Curated courses live in `src/data/catalog.ts`, which can be generated automatically from `src/data/catalog-input.json` (recommended) or edited directly.
+Curated courses live in `src/data/catalog.ts`. I normally update `src/data/catalog-input.json` and run the generator script, or you can edit `catalog.ts` directly.
 
 ### Option 1: Using `catalog-input.json` (Recommended)
 
 1. Open `src/data/catalog-input.json` and find the exam and subject (for example, `"id": "jee"` -> `"id": "maths"`).
-2. If the subject (or its parent exam) has `"comingSoon": true`, remove that property so it becomes active in the UI.
-3. Add or update categories inside `"categories"`, and list each YouTube playlist either as an object with optional notes or as a plain URL/ID string:
+2. Remove `"comingSoon": true` from the subject (or its parent exam) if it's still there, so it shows up as active.
+3. Add or edit categories under `"categories"`, listing each YouTube playlist either as an object with optional notes or as a plain URL/ID string:
 
 ```json
 {
@@ -102,9 +103,9 @@ Curated courses live in `src/data/catalog.ts`, which can be generated automatica
       "title": "Calculus",
       "playlists": [
         {
-          "id": "https://www.youtube.com/playlist?list=PL...",
+          "id": "[https://www.youtube.com/playlist?list=PL](https://www.youtube.com/playlist?list=PL)...",
           "channel": "Channel Name",
-          "notesUrl": "https://drive.google.com/..."
+          "notesUrl": "[https://drive.google.com/](https://drive.google.com/)..."
         },
         "PLAnotherPlaylistIdHere"
       ]
@@ -113,17 +114,17 @@ Curated courses live in `src/data/catalog.ts`, which can be generated automatica
 }
 ```
 
-4. Run the catalog generator to fetch playlist titles, first video thumbnails, and total durations:
+4. Run the generator to fetch titles, first video thumbnails, and total durations:
 
 ```bash
 npm run generate-catalog
 ```
 
-5. Run `npm run build` to verify there are no TypeScript or build errors, then commit/push `src/data/catalog-input.json` and the generated `src/data/catalog.ts`.
+5. Run `npm run build` to check for TypeScript or build errors, then commit and push both `src/data/catalog-input.json` and `src/data/catalog.ts`.
 
 ### Option 2: Editing `src/data/catalog.ts` Directly
 
-If you do not want to run the generator script (for instance, when editing directly on GitHub), update the subject in `src/data/catalog.ts` by removing `"comingSoon": true` and adding playlist entries in this shape:
+If you're editing right on GitHub and don't want to run the script, remove `"comingSoon": true` from the subject and add entries in this shape:
 
 ```ts
 {
@@ -136,8 +137,12 @@ If you do not want to run the generator script (for instance, when editing direc
 }
 ```
 
-Any exam or subject with `"comingSoon": true` or zero playlists automatically shows **Coming Soon** in the UI.
+Any exam or subject with `"comingSoon": true` or zero playlists automatically displays **Coming Soon** in the UI.
 
 ## License
 
-This project is open-source under the MIT License.
+MIT License.
+
+## Author
+
+Built by [Shreyash Chaturvedi (@shrey457)](https://github.com/shrey457).
