@@ -4,6 +4,8 @@
 
 I built Vikramshila to turn YouTube playlists into structured courses you can actually finish without getting pulled into sidebar recommendations. You get a clean embedded player, per-video completion tracking, timestamped notes, a curated starter catalog, and custom playlist importing. Everything stays in your browser with no account or database to deal with.
 
+**Live Site:** [https://shrey457.github.io/Vikramshila/](https://shrey457.github.io/Vikramshila/)
+
 ![Vikramshila course player showing a JEE Physics playlist, completion tracking, and Course Content sidebar](docs/player.jpg)
 
 ## What It Does
@@ -24,8 +26,8 @@ I built Vikramshila to turn YouTube playlists into structured courses you can ac
 
 ## A Few Things I Did Under the Hood
 
-* I wired `vite.config.ts` to switch `base` automatically (`/` on Vercel when `VERCEL` is set, `/Vikramshila/` everywhere else) and passed `import.meta.env.BASE_URL` into `BrowserRouter` in `App.tsx`, so the same codebase deploys cleanly to both Vercel and GitHub Pages.
-* I added a `api/playlist.js` serverless endpoint for Vercel that hits YouTube directly at `/api/playlist?id=...`, so playlist imports don't have to rely on shaky third-party CORS proxies when hosted there. On the client side, `src/utils/youtube.ts` handles fetching across API, Invidious, scraper, and Piped options.
+* I host this on **GitHub Pages** as a static site, so `src/utils/youtube.ts` handles playlist fetching directly from the browser (API, Invidious, scraper, Piped) with no server required.
+* I kept `vite.config.ts` switching `base` automatically (`/` when `VERCEL` is set, `/Vikramshila/` otherwise) and passed `import.meta.env.BASE_URL` into `BrowserRouter` in `App.tsx`, so anyone who wants to self-host on Vercel with the included `api/playlist.js` serverless proxy can deploy the same repo as-is.
 * I wrote `scripts/generate-catalog.cjs` so I wouldn't have to manually look up titles, first video thumbnails, and durations every time I wanted to add playlists.
 
 ## Run It Locally
@@ -55,7 +57,9 @@ Because `vite.config.ts` defaults `base` to `/Vikramshila/` (to match GitHub Pag
 
 ```text
 ├── .github/workflows/deploy.yml  # GitHub Pages build and deploy workflow
-├── api/playlist.js               # Vercel serverless endpoint for YouTube playlist fetching
+├── api/playlist.js               # Optional Vercel serverless endpoint for YouTube playlist fetching
+├── docs/
+│   └── player.jpg                # README course player screenshot
 ├── public/
 │   ├── 404.html                  # SPA route redirect for GitHub Pages
 │   └── .nojekyll                 # Bypass Jekyll processing on GitHub Pages
@@ -68,22 +72,24 @@ Because `vite.config.ts` defaults `base` to `/Vikramshila/` (to match GitHub Pag
 │   │   ├── helpers.ts            # URL/ID sanitization, duration & catalog helpers
 │   │   └── youtube.ts            # Playlist fetching (API, Invidious, scraper, Piped)
 │   └── views/                    # Home, SelectExam, ExamDetail, Dashboard, CoursePlayer
-├── vercel.json                   # Vercel SPA rewrite rules (excluding /api/*)
-└── vite.config.ts                # Automatic base path for Vercel vs. GitHub Pages
+├── vercel.json                   # Optional Vercel SPA rewrite rules (excluding /api/*)
+└── vite.config.ts                # Automatic base path for GitHub Pages (default) vs. Vercel
 ```
 
 ## Deployment
 
-### GitHub Pages
+### GitHub Pages (Current Live Host)
 
 1. Push to the `main` branch.
 2. Open **Settings > Pages > Build and deployment** in your repo and set **Source** to **GitHub Actions**.
 3. `.github/workflows/deploy.yml` builds `dist/` and deploys it. `public/404.html` and `index.html` handle client-side route refreshes.
 
-### Vercel
+### Vercel (Optional Self-Hosting)
+
+I don't host the live site on Vercel, but the config files are still in the repo if you want to deploy your own copy with a server-side playlist proxy instead of relying on third-party CORS proxies:
 
 1. Import the repo in Vercel and stick with the default Vite preset (`npm run build`, output directory `dist`).
-2. `vercel.json` rewrites non-API routes to `/index.html`, while `api/playlist.js` handles `/api/playlist?id=...` server-side.
+2. `vercel.json` rewrites non-API routes to `/index.html`, while `api/playlist.js` handles `/api/playlist?id=...` directly against YouTube server-side.
 
 ## Adding Playlists to a Subject
 
